@@ -3,10 +3,11 @@
 주식 투자를 위한 산업별 체크 보드. GitHub Pages로 배포됩니다.
 
 - `index.html`: 홈 (산업 선택)
+- `shipbuilding/basics.html`: 먼저 읽기 (공통 펀더멘털과 조선업 +@)
 - `shipbuilding/index.html`: 조선업 산업 리포트
 - `shipbuilding/stocks.html`: 조선 3사 주가 비교
 - `shipbuilding/fundamentals.html`: 펀더멘털 7단계 계산 (사업 구조 → ROE → 적정가 → 투자 판단)
-- `assets/ship3-model.js`: 조선 3사 공용 데이터와 적정가 계산 (위 세 페이지가 함께 사용)
+- `assets/ship3-model.js`: 조선 3사 공용 데이터와 적정가 계산 (위 네 페이지가 함께 사용)
 - `assets/`: 공용 차트(`charts.js`), 공용 메뉴 스타일(`site.css`)
 
 새 산업은 `<산업>/` 폴더를 추가하고 상단 탭 목록에 등록하면 됩니다.
