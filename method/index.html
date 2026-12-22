@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>분석 방법: 주가를 평가하는 8단계 · 산업동향 분석기</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t="light";try{t=localStorage.getItem("ia-theme")==="dark"?"dark":"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* 모든 업종 공통 분석 방법. 한눈에 보기 → 기본 숫자 → 1~8단계 → 이 사이트에서 이어지는 곳. 색은 theme.css 토큰을 쓴다. */
+:root{--f-body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--f-display:var(--f-body)}
+*{box-sizing:border-box}
+body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+h2{font-size:1.45rem} h3{font-size:1.12rem;font-weight:700}
+p{margin:0} a{color:var(--sea)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.hero{display:grid;gap:14px}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.6rem)}
+.lede{color:var(--muted);font-size:1.02rem}
+.asof,.src{font-size:.8rem;color:var(--muted)}
+section{padding-block:30px;display:grid;gap:18px;scroll-margin-top:12px}
+.sec-sub{color:var(--muted);font-size:.95rem;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;border-top:2px solid var(--rule)}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.82rem;font-weight:600;color:var(--muted)}
+td:first-child{font-weight:700;color:var(--head)}
+td small{display:block;color:var(--muted);font-weight:400;font-size:.83rem}
+.plus{background:var(--sea-soft)}
+.map td:first-child{width:21%} .map td:nth-child(2){width:36%}
+.base td:first-child{white-space:nowrap} .base td:nth-child(3){font-variant-numeric:tabular-nums}
+.add{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr);gap:10px 26px;border-top:1px solid var(--line);padding-block:24px}
+.add:first-of-type{border-top:2px solid var(--rule)}
+.add .no{font-size:1.7rem;font-weight:700;line-height:1.2;color:var(--sea);font-variant-numeric:tabular-nums}
+.add .why{display:grid;gap:8px;align-content:start}
+.add dl{margin:0;display:grid;gap:10px;align-content:start;font-size:.93rem}
+.add dt{font-size:.82rem;font-weight:600;color:var(--muted)} .add dd{margin:0;font-variant-numeric:tabular-nums}
+.add .fig{grid-column:2/-1;display:grid;gap:8px;min-width:0;margin-top:6px}
+.fig h4{margin:0;font-size:.95rem}
+.next{margin:0;padding:0;list-style:none;border-top:2px solid var(--rule)}
+.next li{border-bottom:1px solid var(--line);padding:14px 2px;display:grid;grid-template-columns:220px 1fr;gap:4px 20px}
+.next a{font-weight:700}
+footer{padding-block:28px;border-top:1px solid var(--line);margin-top:20px;font-size:.8rem;color:var(--muted);display:grid;gap:10px}
+footer ol{margin:0;padding-left:22px;display:grid;gap:3px} footer li{word-break:break-all}
+.c-svg{display:block;max-width:100%;overflow:visible}
+.c-ax{font:11px var(--f-body);fill:var(--muted)} .c-ax-b{font:600 11.5px var(--f-body);fill:var(--ink)} .c-val{font:600 12px var(--f-body);fill:var(--ink)}
+.c-tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:6px 10px;border-radius:2px;max-width:260px;line-height:1.45}
+.c-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted)}
+.c-leg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.chart{min-width:0}
+@media (max-width:720px){
+  .stack thead{display:none} .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto!important}
+  .stack tr{border-bottom:1px solid var(--line);padding-block:14px} .stack td{border:0;padding:4px 0}
+  .stack td:first-child{font-size:1.05rem}
+  .stack td[data-l]::before{content:attr(data-l);display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
+  .stack td.plus{padding:8px 12px;margin-top:6px}
+  .add{grid-template-columns:44px minmax(0,1fr)} .add dl,.add .fig{grid-column:1/-1} .add .no{font-size:1.4rem}
+  .next li{grid-template-columns:1fr}
+}
+.f{background:var(--sea-soft);padding:10px 14px;font-weight:600}
+.miss{grid-column:2/-1;font-size:.93rem;border-top:1px dashed var(--line);padding-top:10px} .miss b{color:var(--bad)}
+.ex{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:.93rem;font-variant-numeric:tabular-nums}
+.lbl{font-size:.82rem;font-weight:600;color:var(--muted)}
+.wide{grid-column:2/-1;min-width:0;display:grid;gap:8px}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums} .num .on{background:var(--sea-soft);font-weight:700}
+.num td:first-child{font-weight:600}
+.num.om th:nth-child(2),.num.om td:nth-child(2){text-align:left}
+.scroll{overflow-x:auto} .scroll table{min-width:460px}
+.inp{display:grid;gap:8px 26px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-block:1px solid var(--line);padding-block:16px}
+.inp label{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center;font-size:.9rem}
+.inp input{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--axis);border-radius:2px;background:var(--surface);color:var(--ink);width:100%;text-align:right;font-variant-numeric:tabular-nums}
+button.reset{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;cursor:pointer;width:max-content}
+.c-hb{display:grid;gap:12px}
+.c-hb-row{display:grid;grid-template-columns:minmax(110px,190px) 1fr 92px;gap:12px;align-items:center;font-size:.92rem}
+.c-hb-t{position:relative;height:14px;background:var(--track)} .c-hb-f{height:100%}
+.c-hb-ref{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--hull);z-index:1}
+.c-hb-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.c-note{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:8px} .c-key-ref{display:inline-block;width:16px;border-top:2px dashed var(--hull)}
+.jump{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem}
+@media (max-width:720px){.miss,.wide,.calc{grid-column:1/-1} .scroll table{min-width:0} .c-hb-row{grid-template-columns:96px 1fr 78px;gap:8px;font-size:.86rem} .num th,.num td{padding:9px 5px;font-size:.82rem}}
+</style>
+<link rel="stylesheet" href="../assets/site.css?v=e172ee8a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css?v=e172ee8a">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top site-top">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="13" width="4.2" height="8" rx="1.2"/><rect x="9.9" y="8" width="4.2" height="13" rx="1.2"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.2"/></svg></span><span class="brand-txt"><b>산업동향 분석기</b><small>투자자를 위한 산업 체크 보드</small></span></a>
+    <nav class="tabs" aria-label="공통 방법과 산업 선택"><a class="tab" aria-current="page" href="../method/">분석 방법</a><a class="tab" href="../shipbuilding/">조선</a><span class="tab is-soon" aria-disabled="true">자동차</span><span class="tab is-soon" aria-disabled="true">반도체</span></nav>
+    <button class="theme-tg" type="button" aria-pressed="false" title="다크 모드 켜기/끄기"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M11 1.5h2v3h-2zM11 19.5h2v3h-2zM1.5 11h3v2h-3zM19.5 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg><span class="tg-txt">다크 모드</span></button>
+  </header>
+
+  <div class="hero">
+    <h1>주가를 평가하는 8단계</h1>
+    <p class="lede">적정가는 공식 하나로 나오지 않습니다. 회사에 맞는 방법을 고르고, 여러 방법으로 범위를 구한 다음, 지금 주가에 깔린 기대가 현실적인지 판단합니다. 조선, 자동차, 반도체 어디에나 같은 순서를 씁니다.</p>
+    <p class="asof">계산에 나오는 '가나산업'은 설명을 위해 만든 가상 회사이고 숫자도 모두 가정입니다. 투자 권유가 아닙니다.</p>
+  </div>
+
+  <section id="map">
+    <div><h2>한눈에 보기</h2><p class="sec-sub">앞 단계의 결과가 다음 단계의 재료가 됩니다. 오른쪽은 가나산업으로 끝까지 계산한 결과입니다.</p></div>
+    <table class="stack"><thead><tr><th>단계</th><th>묻는 것</th><th class="plus">가나산업의 답</th></tr></thead><tbody id="t-map"></tbody></table>
+  </section>
+
+  <section id="base">
+    <div><h2>먼저 알아 둘 숫자 여섯 개</h2></div>
+    <table class="base stack"><thead><tr><th>숫자</th><th>뜻</th><th>가나산업으로 계산</th></tr></thead><tbody id="t-base"></tbody></table>
+  </section>
+
+  <section id="try">
+    <div><h2>숫자를 바꿔 보기</h2><p class="sec-sub">칸을 바꾸면 이 페이지의 모든 계산이 함께 바뀝니다. 8단계까지 읽고 나서 바꿔 보면 어떤 가정이 결과를 가장 크게 움직이는지 보입니다.</p></div>
+    <div class="inp" id="inp"></div>
+    <button class="reset" id="reset" type="button">처음 숫자로 되돌리기</button>
+  </section>
+
+  <section id="steps" style="gap:0"><h2 style="margin-bottom:18px">단계별로 따라가기</h2><div id="adds"></div></section>
+
+  <section id="next">
+    <div><h2>조선 3사에서는 어디까지 했나</h2><p class="sec-sub"><a href="../shipbuilding/fundamentals.html">펀더멘털 7단계 계산</a> 탭이 이 순서를 조선 3사에 적용한 것입니다. 아직 빠진 부분도 함께 적었습니다.</p></div>
+    <table class="stack"><thead><tr><th>이 페이지의 단계</th><th>7단계 계산 탭</th><th>아직 없는 것</th></tr></thead><tbody id="t-next"></tbody></table>
+    <p>조선업에서만 더 확인할 것은 <a href="../shipbuilding/basics.html">먼저 읽기: 조선업 +@</a>에 따로 모았습니다.</p>
+  </section>
+
+  <footer>
+    <strong>출처</strong>
+    <ol>
+      <li>CFA Institute, Equity Valuation: Applications and Processes (가치평가 다섯 과정, 모델 선택 기준) https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes</li>
+      <li>CFA Institute, Residual Income Valuation (잔여이익의 정의와 식) https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/residual-income-valuation</li>
+      <li>OpenExamPrep, Residual Income Valuation (지속계수 ω, 잔여이익모델이 맞는 회사) https://open-exam-prep.com/study-guides/cfa-level2/equity-valuation/residual-income-valuation</li>
+      <li>CFA Institute, Free Cash Flow Valuation (현금흐름 모델을 쓰는 경우) https://cfainstitute.org/en/membership/professional-development/refresher-readings/free-cash-flow-valuation</li>
+      <li>Aswath Damodaran, More on normalizing earnings (5~10년 평균으로 정상 이익 구하기) https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/normearn.htm</li>
+      <li>McKinsey, How to value cyclical companies (사이클을 놓치는 전망, 확률을 준 시나리오) https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/how-to-value-cyclical-companies</li>
+      <li>Aswath Damodaran, The terminal value ate my DCF (추정 기간 이후 가치의 비중) https://aswathdamodaran.blogspot.com/2016/11/myth-55-terminal-value-ate-my-dcf.html</li>
+      <li>CFA Institute, Book Review: Expectations Investing (주가에서 거꾸로 기대를 읽는 방법) https://rpc.cfainstitute.org/blogs/enterprising-investor/2022/book-review-expectations-investing</li>
+    </ol>
+  </footer>
+</div>
+
+<script src="../assets/charts.js?v=e172ee8a"></script>
+<script>
+/* 가상 회사 '가나산업'. 금액은 억원, 주식은 1억 주라서 1억원 = 1원/주로 읽힌다 */
+const DEF={px:17000,g:8,m:13,ke_rf:3.5,ke_b:1,ke_m:6.5,om:.6,roe:14,lg:2,per:11};
+const FIX={issued:1.05,treasury:.05,rev0:20000,eq:10000,eqPrev:8390,rep:2300,one:300,tax:25,pay:30,hist:[5,8,14,19.2]};
+let S={...DEF};
+const INP=[["px","현재가 (원)",100,1,1e7],["g","매출 증가율 (%)",.5,-50,100],["m","영업이익률 (%)",.5,-50,60],["ke_rf","무위험금리 (%)",.1,0,20],["ke_b","베타",.1,0,4],["ke_m","시장위험프리미엄 (%)",.5,0,20],["om","초과이익 지속계수 ω",.05,0,1],["roe","사이클 평균 ROE (%)",.5,0,60],["lg","장기 성장률 (%)",.5,-5,8],["per","비교 회사 PER (배)",.5,0,100]];
+const $=id=>document.getElementById(id);
+const F=(v,d=0)=>(v<0&&Math.abs(v)>=.5*10**-d?"−":"")+Math.abs(v).toLocaleString("ko-KR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const W=v=>v==null||!isFinite(v)?"계산 불가":F(v)+"원",E=v=>F(v)+"억",P=(v,d=1)=>F(v,d)+"%",SG=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(0)+"%";
+const src=n=>` <span class="src">[${n}]</span>`;
+const td=(r,ls,plus)=>`<tr>${r.map((c,i)=>`<td${ls[i]?` data-l="${ls[i]}"`:""}${i===plus?' class="plus"':""}>${c}</td>`).join("")}</tr>`;
+
+/* ---------- 계산 ---------- */
+const coe=()=>S.ke_rf+S.ke_b*S.ke_m;
+const nNow=()=>FIX.rep-FIX.one;                       // 일회성을 뺀 올해 순이익
+/* 3년 추정과 잔여이익. dm은 이익률 변화(%p) */
+function rim(o={}){
+  const k=(o.k??coe())/100,w=o.om??S.om,m=S.m+(o.dm||0);let rev=FIX.rev0,B=FIX.eq;const y=[];let pv=0;
+  for(let i=1;i<=3;i++){rev*=1+S.g/100;const op=rev*m/100,ni=op*(1-FIX.tax/100),div=Math.max(0,ni)*FIX.pay/100,ri=ni-k*B,p=ri/(1+k)**i;y.push({rev,op,ni,div,b0:B,ri,p,b1:B+ni-div});pv+=p;B+=ni-div}
+  const tail=w<1+k?y[2].ri*w/(1+k-w)/(1+k)**3:Infinity;
+  return{k,w,y,pv,tail,v:FIX.eq+pv+tail};
+}
+/* 현금흐름할인: 3년 뒤에는 ROE가 사이클 평균으로 돌아간다고 본다 */
+function dcf(kk){const k=(kk??coe())/100,g=S.lg/100,R=S.roe/100,r=rim({k:k*100});if(k<=g||R<=g)return null;
+  const pv=r.y.reduce((a,y,i)=>a+(y.ni-(y.b1-y.b0))/(1+k)**(i+1),0),ni4=r.y[2].b1*R,cf4=ni4*(1-g/R),tv=cf4/(k-g),pt=tv/(1+k)**3;return{pv,ni4,cf4,tv,pt,v:pv+pt}}
+const pbrFair=()=>{const k=coe(),d=k-S.lg;return d>0&&S.roe>S.lg?(S.roe-S.lg)/d:null};
+const epsN=()=>S.roe/100*FIX.eq;
+const solve=(f,t,lo,hi)=>{if(f(lo)>t||f(hi)<t)return null;for(let i=0;i<60;i++){const m=(lo+hi)/2;f(m)<t?lo=m:hi=m}return(lo+hi)/2};
+const SCN=[["약세",-3,-.2,25],["기본",0,0,50],["강세",2,.2,25]];
+const scn=()=>SCN.map(([n,dm,dw,p])=>{const w=Math.min(1,Math.max(0,S.om+dw));return{n,dm,w,p,v:rim({dm,om:w}).v}});
+
+/* ---------- 그리기 ---------- */
+function draw(){
+  const r=rim(),k=coe(),d=dcf(),pf=pbrFair(),y=r.y,sc=scn(),ev=sc.reduce((a,s)=>a+s.v*s.p/100,0);
+  const all=[["잔여이익 (주 방법)",r.v,"var(--r1)"],["현금흐름할인",d&&d.v,"var(--r2)"],["사이클 평균 PBR",pf==null?null:pf*FIX.eq,"var(--r2)"],["비교 회사 PER",epsN()>0?S.per*epsN():null,"var(--r2)"]];
+  const vs=all.map(a=>a[1]).filter(v=>v!=null&&isFinite(v)),lo=Math.min(...vs),hi=Math.max(...vs);
+  const io=solve(o=>rim({om:o}).v,S.px,0,1+k/100-.002),im=solve(x=>rim({dm:x}).v,S.px,-40,60);
+  const avg=[...FIX.hist,nNow()/FIX.eqPrev*100],mean=avg.reduce((a,b)=>a+b)/5;
+  const ioT=io==null?(rim({om:0}).v>S.px?"0보다 낮아도 됨":"어떤 값으로도 설명 안 됨"):F(io,2);
+  const pos=S.px>hi?"범위보다 비쌈":S.px<lo?"범위보다 쌈":"범위 안";
+  $("t-map").innerHTML=[
+    ["1. 무엇을 평가하나","언제, 어떤 주식의 몇 주를 평가하나",`보통주 1억 주, 시가총액 ${F(S.px/1e4,2)}조원`],
+    ["2. 어떤 방법을 쓰나","이 회사의 가치는 무엇에서 나오나","주 방법은 잔여이익모델, 나머지 셋으로 확인"],
+    ["3. 정상 이익은 얼마인가","올해 이익이 평소 실력인가",`올해 ROE ${P(nNow()/FIX.eqPrev*100)}, 사이클 평균 ${P(S.roe)}`],
+    ["4. 앞으로 얼마나 버나","3~5년 동안 매출과 이익이 어떻게 되나",`3년 뒤 순이익 ${E(y[2].ni)}원`],
+    ["5. 최소 얼마를 벌어야 하나","이 위험이면 몇 %는 벌어야 하나",`자본비용 ${P(k)}`],
+    ["6. 그 뒤에는 어떻게 되나","좋은 이익이 얼마나 오래 가나",`ω ${S.om}일 때 적정가 ${W(r.v)}`],
+    ["7. 다른 방법도 같은 말을 하나","방법과 가정을 바꾸면 얼마나 달라지나",`${W(lo)} ~ ${W(hi)}`],
+    ["8. 지금 주가는 무엇을 믿고 있나","이 주가가 맞으려면 무엇이 사실이어야 하나",io==null?`필요한 ω: ${ioT}`:`ω ${ioT}이어야 함. ${pos}`]
+  ].map((x,i)=>td([`<a href="#s${i+1}">${x[0]}</a>`,x[1],x[2]],["","묻는 것","가나산업의 답"],2)).join("");
+
+  $("t-base").innerHTML=[
+    ["EPS (주당순이익)","주식 1주가 1년에 번 돈",`순이익 ${E(nNow())}원 ÷ 1억 주 = <b>${W(nNow())}</b>`],
+    ["BPS (주당순자산)","회사가 가진 것에서 빚을 뺀 1주 몫",`자기자본 ${E(FIX.eq)}원 ÷ 1억 주 = <b>${W(FIX.eq)}</b>`],
+    ["ROE (자기자본이익률)","주주 돈 100원으로 1년에 몇 원을 벌었나",`${E(nNow())} ÷ 연초 자기자본 ${E(FIX.eqPrev)} = <b>${P(nNow()/FIX.eqPrev*100)}</b>`],
+    ["PER","주가가 이익의 몇 배인가",`${W(S.px)} ÷ ${W(nNow())} = <b>${F(S.px/nNow(),1)}배</b>`],
+    ["PBR","주가가 순자산의 몇 배인가",`${W(S.px)} ÷ ${W(FIX.eq)} = <b>${F(S.px/FIX.eq,2)}배</b>`],
+    ["자본비용 (COE)","주주가 요구하는 최소 수익률. ROE가 이보다 높아야 순자산보다 비싸게 거래될 이유가 생김",`<b>${P(k)}</b> (5단계에서 계산)`]
+  ].map(x=>td(x,["","뜻","계산"])).join("");
+
+  const mt=`<div class="wide"><table class="stack"><thead><tr><th>방법</th><th>잘 맞는 회사</th><th>적정가 식</th><th>약점</th></tr></thead><tbody>${[
+    ["배당할인","배당이 꾸준하고 이익과 함께 움직이는 회사","다음 해 배당 ÷ (자본비용 − 성장률)","배당을 안 하거나 능력보다 적게 주면 쓸 수 없음"],
+    ["현금흐름할인 (DCF)",`현금흐름이 안정적인 회사, 배당이 능력과 크게 다른 회사${src(4)}`,"주주가 가져갈 현금의 현재가치 합계","먼 미래의 값이 결과 대부분을 차지함"],
+    ["잔여이익 (RIM)",`배당이 없거나 당분간 현금흐름이 마이너스인 회사${src(3)}, 순자산이 의미 있는 제조업·금융업`,"순자산 + 초과이익의 현재가치","장부가 부실하거나 무형자산이 핵심이면 출발점이 틀림"],
+    ["배수 비교 (PER·PBR)","비슷한 상장사가 여럿인 업종","비교 회사 배수 × 우리 회사 이익이나 순자산","업종 전체가 비싸면 같이 비싸게 나옴"],
+    ["사업별 합산 (SOTP)","성격이 다른 사업을 여러 개 가진 회사","사업마다 따로 평가해 더한 뒤 순차입금을 뺌","사업별 이익 자료가 있어야 함"]
+  ].map(x=>td(x,["","잘 맞는 회사","적정가 식","약점"])).join("")}</tbody></table></div>`;
+  const ft=`<div class="wide"><div class="scroll"><table class="num"><thead><tr><th>억원</th><th>1년 뒤</th><th>2년 뒤</th><th>3년 뒤</th></tr></thead><tbody>${[["매출","rev"],["영업이익","op"],["순이익","ni"],["배당","div"],["연말 자기자본","b1"]].map(([n,q])=>`<tr><td>${n}</td>${y.map(v=>`<td>${F(v[q])}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+  const oms=[...new Set([0,.3,.6,.9,1,S.om])].sort((a,b)=>a-b);
+  const ot=`<div class="wide"><div class="scroll"><table class="num om"><thead><tr><th>ω</th><th>뜻</th><th>적정가</th><th>이후 가치의 비중</th></tr></thead><tbody>${oms.map(o=>{const q=rim({om:o});return`<tr class="${o===S.om?"on":""}"><td>${o}</td><td>${o===0?"바로 사라짐":o===1?"영원히 그대로":`해마다 ${F((1-o)*100)}%씩 줄어듦`}</td><td>${W(q.v)}</td><td>${isFinite(q.v)&&q.v>0?P(q.tail/q.v*100,0):"계산 불가"}</td></tr>`}).join("")}</tbody></table></div></div>`;
+  const ks=[k-1,k,k+1],os=[Math.max(0,S.om-.2),S.om,Math.min(1,S.om+.2)];
+  const xt=`<div class="wide fig"><h4>방법별 적정가와 현재가</h4><div id="ch-m"></div></div>
+    <div class="wide"><h4 style="margin:8px 0 0">자본비용과 ω를 함께 바꾸면</h4><div class="scroll"><table class="num"><thead><tr><th>자본비용</th>${os.map(o=>`<th>ω ${F(o,2)}</th>`).join("")}</tr></thead><tbody>${ks.map((q,i)=>`<tr><td>${P(q)}</td>${os.map((o,j)=>`<td class="${i===1&&j===1?"on":""}">${W(rim({k:q,om:o}).v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+    <div class="wide"><h4 style="margin:8px 0 0">시나리오에 확률을 주면</h4><div class="scroll"><table class="num"><thead><tr><th>시나리오</th><th>이익률</th><th>ω</th><th>적정가</th><th>확률</th></tr></thead><tbody>${sc.map(s=>`<tr><td>${s.n}</td><td>${P(S.m+s.dm)}</td><td>${F(s.w,2)}</td><td>${W(s.v)}</td><td>${s.p}%</td></tr>`).join("")}<tr class="on"><td>확률 가중</td><td></td><td></td><td>${W(ev)}</td><td>100%</td></tr></tbody></table></div><p class="src">확률은 정답이 없는 판단입니다. 숫자를 적어 두면 나중에 무엇이 틀렸는지 확인할 수 있습니다.</p></div>`;
+  const ST=[
+    {t:"무엇을 평가할지 정한다",w:["기준일, 투자 기간, 평가할 주식을 먼저 적습니다. 주가, 실적, 금리는 같은 날짜에 맞춥니다.","주식 수는 자사주를 빼고, 전환사채나 스톡옵션처럼 나중에 주식이 될 물량을 더합니다."],f:"주식 수 = 발행주식 − 자사주 + 주식으로 바뀔 물량",
+     ex:[`1억 500만 주 − 500만 주 + 0 = <b>1억 주</b>`,`시가총액 = ${W(S.px)} × 1억 주 = <b>${F(S.px/1e4,2)}조원</b>`],miss:"서로 다른 날의 주가와 추정치를 섞는 것. 순자산을 거꾸로 계산할 때 특히 크게 틀립니다."},
+    {t:"회사에 맞는 방법을 고른다",w:["회사의 특성, 구할 수 있는 자료, 평가하는 목적에 맞는 방법을 고릅니다"+src(1)+". 주 방법 하나와 확인용 방법 두세 개를 정합니다.","미래에 대한 가정이 모두 같으면 배당할인, 현금흐름할인, 잔여이익은 같은 값을 냅니다. 결과가 다르다면 어딘가 가정이 다르다는 신호입니다."],
+     ex:["가나산업은 공장이 큰 제조업이고 이익이 출렁이며, 이익의 30%만 배당합니다.","그래서 <b>잔여이익모델</b>을 주 방법으로, 현금흐름할인, PBR, PER을 확인용으로 씁니다."],extra:mt,miss:"원하는 결론이 나오는 방법을 고르는 것. 방법은 숫자를 넣기 전에 정합니다."},
+    {t:"정상 이익을 구한다",w:["먼저 한 번만 생긴 이익과 손실을 뺍니다. 그다음 올해가 호황인지 불황인지 봅니다.","경기를 타는 회사는 5~10년, 한 사이클 전체의 평균 이익률이나 ROE를 지금 규모에 곱해 평소 이익을 구합니다"+src(5)+"."],f:"평소 순이익 = 사이클 평균 ROE × 지금 자기자본",
+     ex:[`보고된 순이익 ${E(FIX.rep)} − 일회성 ${E(FIX.one)} = <b>${E(nNow())}원</b>`,`평소 순이익 = ${P(S.roe)} × ${E(FIX.eq)} = <b>${E(epsN())}원</b>`,epsN()>0?`올해 이익은 평소의 ${F(nNow()/epsN(),1)}배입니다.`:"평소에는 이익을 내지 못하는 회사라는 뜻입니다."],
+     extra:`<div class="wide fig"><h4>가나산업의 5년 ROE</h4><div class="chart" id="ch-roe"></div><p class="src">단위 %. 5년 평균은 ${P(mean)}입니다.</p></div>`,miss:"이익이 가장 좋은 해의 낮은 PER을 보고 싸다고 판단하는 것."},
+    {t:"3~5년을 추정한다",w:["매출은 가격 × 물량으로, 이익은 매출에서 원가를 빼서 만듭니다. 손익, 배당, 자기자본이 서로 이어져야 합니다."],f:"연말 자기자본 = 연초 자기자본 + 순이익 − 배당",
+     ex:[`1년 뒤 매출 = ${E(FIX.rev0)} × (1 + ${P(S.g)}) = ${E(y[0].rev)}원`,`영업이익 = ${E(y[0].rev)} × ${P(S.m)} = ${E(y[0].op)}원`,`순이익 = ${E(y[0].op)} × (1 − 세율 25%) = <b>${E(y[0].ni)}원</b>`,`연말 자기자본 = ${E(y[0].b0)} + ${E(y[0].ni)} − 배당 ${E(y[0].div)} = <b>${E(y[0].b1)}원</b>`],extra:ft,miss:"증권사 전망을 그대로 이어 붙이는 것. 경기를 타는 회사도 전망은 고점과 저점을 가리지 않고 늘 오르는 모양이었다는 조사가 있습니다"+src(6)+"."},
+    {t:"자본비용을 정한다",w:["국채만 사도 받는 금리에, 주식이라서 더 요구하는 수익률을 더합니다. 베타는 시장이 1% 움직일 때 이 주식이 몇 % 움직이는지입니다."],f:"자본비용 = 무위험금리 + 베타 × 시장위험프리미엄",
+     ex:[`${P(S.ke_rf)} + ${S.ke_b} × ${P(S.ke_m)} = <b>${P(k)}</b>`,`1%p 낮으면 적정가 ${W(rim({k:k-1}).v)}, 1%p 높으면 ${W(rim({k:k+1}).v)}`],miss:"회사마다 다른 기준의 금리와 프리미엄을 쓰는 것. 비교하는 회사에는 같은 금리와 프리미엄을 넣고 베타만 다르게 합니다."},
+    {t:"추정 기간 이후를 정한다",w:["자본비용보다 더 번 돈을 초과이익이라고 합니다. 경쟁이 들어오면 초과이익은 줄어듭니다. 얼마나 천천히 줄어드는지를 ω(지속계수)로 적습니다"+src(3)+".","0이면 바로 사라지고 1이면 영원히 그대로입니다."],f:"적정가 = 순자산 + 추정 기간 초과이익의 현재가치 + 이후 초과이익의 현재가치",
+     ex:[`1년 뒤 초과이익 = ${E(y[0].ni)} − ${E(y[0].b0)} × ${P(k)} = ${E(y[0].ri)}원`,`3년 치 현재가치 = ${y.map(v=>F(v.p)).join(" + ")} = ${E(r.pv)}원`,`이후 = ${E(y[2].ri)} × ${r.w} ÷ (1 + ${P(k)} − ${r.w}) ÷ (1 + ${P(k)})³ = ${E(r.tail)}원`,`적정가 = ${F(FIX.eq)} + ${F(r.pv)} + ${F(r.tail)} = <b>${W(r.v)}</b>`],extra:ot,miss:"좋은 이익이 영원히 간다고 놓는 것. 위 표처럼 ω가 1에 가까워질수록 적정가가 빠르게 커집니다."},
+    {t:"다른 방법과 다른 가정으로 확인한다",w:["확인용 방법을 돌려 적정가를 한 숫자가 아니라 범위로 봅니다. 범위가 넓으면 그만큼 모르는 것이 많다는 뜻입니다.","시나리오마다 확률을 주고 평균을 내면 한 가지 미래에 기대지 않게 됩니다"+src(6)+"."],
+     ex:[d?`현금흐름할인: 3년 치 ${E(d.pv)} + 이후 ${E(d.pt)} = <b>${W(d.v)}</b> (이후 비중 ${P(d.pt/d.v*100,0)})`:"현금흐름할인: 자본비용과 사이클 평균 ROE가 모두 장기 성장률보다 높아야 계산됩니다.",pf==null?"PBR: 자본비용과 사이클 평균 ROE가 모두 장기 성장률보다 높아야 계산됩니다.":`PBR: (${P(S.roe)} − ${P(S.lg)}) ÷ (${P(k)} − ${P(S.lg)}) = ${F(pf,2)}배, × ${W(FIX.eq)} = <b>${W(pf*FIX.eq)}</b>`,`PER: 비교 회사 ${S.per}배 × 평소 EPS ${W(epsN())} = <b>${W(S.per*epsN())}</b>`,`올해 EPS ${W(nNow())}을 그대로 넣으면 ${W(S.per*nNow())}으로 부풀려집니다.`],extra:xt,miss:"방법별 결과를 그냥 평균 내는 것. 왜 다른지부터 찾아야 합니다. 여기서 현금흐름할인은 3년 뒤 ROE가 사이클 평균으로 돌아가 계속된다고 보고, 잔여이익은 초과이익이 점점 사라진다고 봅니다."},
+    {t:"현재가에 깔린 기대를 거꾸로 푼다",w:["적정가를 구해 주가와 비교하는 대신, 주가에서 시작해 어떤 미래가 들어 있는지 풉니다. 그 기대를 믿을 수 있는지로 판단합니다"+src(8)+"."],f:"현재가 = 적정가가 되는 ω와 이익률을 찾는다",
+     ex:[io==null?`필요한 ω: <b>${ioT}</b>`:`필요한 ω = <b>${ioT}</b> (기본 ${S.om}). ${io>1?"초과이익이 해마다 늘어야 합니다.":`초과이익이 해마다 ${P((1-io)*100,0)}씩만 줄어야 합니다.`}`,im==null?"필요한 영업이익률: 구할 수 없음":`ω를 그대로 두면 필요한 영업이익률 = <b>${P(S.m+im)}</b> (기본 ${P(S.m)})`,`안전마진 20%를 두면 매수가 = ${W(r.v)} × 80% = <b>${W(r.v*.8)}</b>`],
+     extra:`<div class="wide"><table class="stack"><thead><tr><th>이런 답이 나오면</th><th>이렇게 판단합니다</th></tr></thead><tbody>${[["필요한 기대가 과거 최고 실적보다 높다","비쌉니다. 기다리거나 사지 않습니다."],["필요한 기대가 과거 평균 정도다","적정가 근처입니다. 내가 더 아는 것이 있을 때만 삽니다."],["필요한 기대가 과거 평균보다 낮다","쌀 수 있습니다. 시장이 걱정하는 이유를 먼저 확인합니다."]].map(x=>td(x,["","판단"])).join("")}</tbody></table></div>`,miss:"사고 나서 이유를 찾는 것. 사기 전에 '이 숫자가 나오면 생각을 바꾼다'는 철회 조건을 적어 둡니다."}
+  ];
+  $("adds").innerHTML=ST.map((s,i)=>`<article class="add" id="s${i+1}"><div class="no">${i+1}</div><div class="why"><h3>${s.t}</h3>${s.w.map(p=>`<p>${p}</p>`).join("")}${s.f?`<p class="f">${s.f}</p>`:""}</div><div class="calc"><p class="lbl" style="margin-bottom:6px">가나산업으로 계산</p><ul class="ex">${s.ex.map(x=>`<li>${x}</li>`).join("")}</ul></div>${s.extra||""}<p class="miss"><b>흔한 실수</b> ${s.miss}</p></article>`).join("");
+  Charts.mount($("ch-roe"),Charts.gbars({height:210,dec:1,unit:"%",title:"가나산업 5년 ROE",groups:["4년 전","3년 전","2년 전","작년","올해"],series:[{name:"ROE",color:"var(--r1)",values:avg}]}));
+  Charts.hbars($("ch-m"),{data:all.map(([n,v,c])=>({label:n,value:v==null||!isFinite(v)?0:Math.max(0,v),text:W(v),color:c})),ref:{value:S.px,label:`현재가 ${W(S.px)}`}});
+}
+$("t-next").innerHTML=[
+  ["1. 무엇을 평가하나","5층: 전환사채와 자사주를 반영한 주식 수","다 들어 있음"],
+  ["2. 방법 고르기","4층: 잔여이익모델 한 가지","다른 방법과 나란히 비교"],
+  ["3. 정상 이익","2층: 일회성 조정과 이익의 질","사이클 평균 ROE로 구한 평소 이익"],
+  ["4. 추정","3층: 2027~28년 매출과 이익률","다 들어 있음"],
+  ["5~6. 자본비용과 이후 가치","4층: 자본비용과 ω를 함께 바꾼 표","다 들어 있음"],
+  ["7. 확인","5층: PER·PBR 비교, 6층: 충격 시험","현금흐름할인, 사업별 합산, 확률 가중"],
+  ["8. 거꾸로 풀기","7층: 필요한 ω와 이익률, 매수가, 철회 조건","다 들어 있음"]
+].map(x=>td(x,["","7단계 계산 탭","아직 없는 것"])).join("");
+function inputs(){$("inp").innerHTML=INP.map(([id,l,st])=>`<label for="i-${id}">${l}<input id="i-${id}" data-k="${id}" type="number" inputmode="decimal" step="${st}" value="${S[id]}"></label>`).join("")}
+$("inp").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const v=parseFloat(e.target.value);if(!isFinite(v))return;const [,,,a,b]=INP.find(x=>x[0]===k);S[k]=Math.min(b,Math.max(a,v));draw()});
+$("inp").addEventListener("change",e=>{const k=e.target.dataset.k;if(k)e.target.value=S[k]});
+$("reset").addEventListener("click",()=>{S={...DEF};inputs();draw()});
+inputs();draw();
+</script>
+
+<script>(function(){var r=document.documentElement;
+function sync(){var d=r.getAttribute("data-theme")==="dark";document.querySelectorAll(".theme-tg").forEach(function(b){b.setAttribute("aria-pressed",d?"true":"false");var t=b.querySelector(".tg-txt");if(t)t.textContent=d?"라이트 모드":"다크 모드"})}
+document.querySelectorAll(".theme-tg").forEach(function(b){b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("ia-theme",n)}catch(e){}sync()})});
+window.addEventListener("storage",function(e){if(e.key==="ia-theme"){r.setAttribute("data-theme",e.newValue==="dark"?"dark":"light");sync()}});sync()})()</script>
+</body>
+</html>

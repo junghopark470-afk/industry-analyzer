@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>먼저 읽기: 조선업 +@ · 산업동향 분석기</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t="light";try{t=localStorage.getItem("ia-theme")==="dark"?"dark":"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* 입문 탭. 한눈에 보기(공통 | +@) → 조선업 +@ 7가지 → 다르게 읽는 지표 → 다음에 볼 곳. 색은 theme.css 토큰을 쓴다. */
+:root{--f-body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--f-display:var(--f-body)}
+*{box-sizing:border-box}
+body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+h2{font-size:1.45rem} h3{font-size:1.12rem;font-weight:700}
+p{margin:0} a{color:var(--sea)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.hero{display:grid;gap:14px}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.6rem)}
+.lede{color:var(--muted);font-size:1.02rem}
+.asof,.src{font-size:.8rem;color:var(--muted)}
+section{padding-block:30px;display:grid;gap:18px;scroll-margin-top:12px}
+.sec-sub{color:var(--muted);font-size:.95rem;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;border-top:2px solid var(--rule)}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.82rem;font-weight:600;color:var(--muted)}
+td:first-child{font-weight:700;color:var(--head)}
+td small{display:block;color:var(--muted);font-weight:400;font-size:.83rem}
+.plus{background:var(--sea-soft)}
+.map td:first-child{width:21%} .map td:nth-child(2){width:36%}
+.add{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr);gap:10px 26px;border-top:1px solid var(--line);padding-block:24px}
+.add:first-of-type{border-top:2px solid var(--rule)}
+.add .no{font-size:1.7rem;font-weight:700;line-height:1.2;color:var(--sea);font-variant-numeric:tabular-nums}
+.add .why{display:grid;gap:8px;align-content:start}
+.add dl{margin:0;display:grid;gap:10px;align-content:start;font-size:.93rem}
+.add dt{font-size:.82rem;font-weight:600;color:var(--muted)} .add dd{margin:0;font-variant-numeric:tabular-nums}
+.add .fig{grid-column:2/-1;display:grid;gap:8px;min-width:0;margin-top:6px}
+.fig h4{margin:0;font-size:.95rem}
+.next{margin:0;padding:0;list-style:none;border-top:2px solid var(--rule)}
+.next li{border-bottom:1px solid var(--line);padding:14px 2px;display:grid;grid-template-columns:220px 1fr;gap:4px 20px}
+.next a{font-weight:700}
+footer{padding-block:28px;border-top:1px solid var(--line);margin-top:20px;font-size:.8rem;color:var(--muted);display:grid;gap:10px}
+footer ol{margin:0;padding-left:22px;display:grid;gap:3px} footer li{word-break:break-all}
+.c-svg{display:block;max-width:100%;overflow:visible}
+.c-ax{font:11px var(--f-body);fill:var(--muted)} .c-ax-b{font:600 11.5px var(--f-body);fill:var(--ink)} .c-val{font:600 12px var(--f-body);fill:var(--ink)}
+.c-tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:6px 10px;border-radius:2px;max-width:260px;line-height:1.45}
+.c-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted)}
+.c-leg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.chart{min-width:0}
+@media (max-width:720px){
+  .stack thead{display:none} .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto!important}
+  .stack tr{border-bottom:1px solid var(--line);padding-block:14px} .stack td{border:0;padding:4px 0}
+  .stack td:first-child{font-size:1.05rem}
+  .stack td[data-l]::before{content:attr(data-l);display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
+  .stack td.plus{padding:8px 12px;margin-top:6px}
+  .add{grid-template-columns:44px minmax(0,1fr)} .add dl,.add .fig{grid-column:1/-1} .add .no{font-size:1.4rem}
+  .next li{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../assets/site.css?v=e172ee8a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css?v=e172ee8a">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top site-top">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="13" width="4.2" height="8" rx="1.2"/><rect x="9.9" y="8" width="4.2" height="13" rx="1.2"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.2"/></svg></span><span class="brand-txt"><b>산업동향 분석기</b><small>투자자를 위한 산업 체크 보드</small></span></a>
+    <nav class="tabs" aria-label="공통 방법과 산업 선택"><a class="tab" href="../method/">분석 방법</a><a class="tab" aria-current="page" href="../shipbuilding/">조선</a><span class="tab is-soon" aria-disabled="true">자동차</span><span class="tab is-soon" aria-disabled="true">반도체</span></nav>
+    <button class="theme-tg" type="button" aria-pressed="false" title="다크 모드 켜기/끄기"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M11 1.5h2v3h-2zM11 19.5h2v3h-2zM1.5 11h3v2h-3zM19.5 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg><span class="tg-txt">다크 모드</span></button>
+  </header>
+  <nav class="subnav" aria-label="페이지"><a href="basics.html" aria-current="page">먼저 읽기</a><a href="./">산업 리포트</a><a href="stocks.html">조선 3사 주가 비교</a><a href="fundamentals.html">펀더멘털 7단계 계산</a></nav>
+
+  <div class="hero">
+    <h1>조선주라서 더 확인할 일곱 가지</h1>
+    <p class="lede">어느 업종이든 주식을 볼 때 묻는 질문은 같습니다. 조선업은 주문을 받고 2~3년 뒤에 배를 넘기기 때문에, 같은 질문에 답하려면 몇 가지를 더 확인해야 합니다. 모든 업종에 공통인 평가 순서와 계산식은 <a href="../method/">분석 방법</a>에 있고, 이 페이지는 조선업 +@를 다룹니다.</p>
+    <p class="asof">회사별 계산은 2026-12-21 종가와 2026년 3분기 실적, 산업 숫자는 2026년 10월 말 기준입니다. 투자 권유가 아닙니다.</p>
+  </div>
+
+  <section id="map">
+    <div><h2>한눈에 보기</h2><p class="sec-sub">공통 펀더멘털만 알면 다른 업종도 같은 방법으로 볼 수 있습니다. 색을 넣은 칸이 조선업에서 더 볼 것이고, +번호를 누르면 설명으로 이동합니다. 질문의 순서는 <a href="fundamentals.html">펀더멘털 7단계 계산</a> 탭의 1~7층과 같습니다.</p></div>
+    <table class="map stack"><thead><tr><th>질문</th><th>공통 펀더멘털</th><th class="plus">조선업 +@</th></tr></thead><tbody id="t-map"></tbody></table>
+  </section>
+
+  <section id="plus" style="gap:0">
+    <div style="margin-bottom:18px"><h2>조선업 +@: 일곱 가지를 더 봅니다</h2><p class="sec-sub">공통 계산만 하면 조선사는 실제보다 좋아 보이거나 나빠 보일 때가 많습니다. 가장 큰 이유는 <b>주문, 매출, 현금이 서로 다른 해에 움직인다</b>는 점입니다.</p></div>
+    <div id="adds"></div>
+  </section>
+
+  <section id="misread">
+    <div><h2>같은 지표를 다르게 읽습니다</h2><p class="sec-sub">공통 기준으로만 읽으면 틀리기 쉬운 여섯 가지입니다.</p></div>
+    <table class="stack"><thead><tr><th>지표</th><th>보통은</th><th class="plus">조선업에서는</th></tr></thead><tbody id="t-mis"></tbody></table>
+  </section>
+
+  <section id="next">
+    <div><h2>다음에 볼 곳</h2></div>
+    <ol class="next">
+      <li><a href="./">산업 리포트</a><span>+@를 자세히 봅니다. 돈 버는 구조(1장), 지난 20년(2장), 지금 사이클 위치(3장) 순서가 좋습니다.</span></li>
+      <li><a href="stocks.html">조선 3사 주가 비교</a><span>세 회사의 현재가, 적정가, 증권사 목표가를 나란히 봅니다.</span></li>
+      <li><a href="fundamentals.html">펀더멘털 7단계 계산</a><span>공통 질문과 +@를 합쳐 직접 계산합니다. 가정을 바꾸면 결론까지 다시 계산됩니다.</span></li>
+    </ol>
+  </section>
+
+  <footer>
+    <strong>출처</strong>
+    <ol>
+      <li>삼일PwC, 조선업 가이드북 (건조 기간, 회계, 후판, 환위험) https://www.pwc.com/kr/ko/insights/industry-focus/samilpwc_shipbuilding-guidebook.pdf</li>
+      <li>수주잔고: 한화오션, 데일리안 https://www.dailian.co.kr/news/view/1718953/%ED%95%9C%ED%99%94%EC%98%A4%EC%85%98-%EC%8B%A0%EC%9A%A9%EB%93%B1%EA%B8%89-A%EB%A1%9C-%EC%83%81%ED%96%A53%EB%B6%84%EA%B8%B0-%EB%A7%8C-2026 · 삼성중공업, IB토마토 https://www.ibtomato.com/ExternalView.aspx?type=1&no=20285 · 3사 합계, 매일신문 (2026-11-07) https://www.imaeil.com/page/view/2026110717482202215</li>
+      <li>신조선가지수, 10월 세계 선박 수주 (클락슨 인용, 2026-11-04) https://view.asiae.co.kr/article/2026110409423138663 · 2008년 최고치 (2025-06-15) https://v.daum.net/v/20250615070014202</li>
+      <li>LNG선 선가와 점유율: 뉴스핌 (2026-11-10) https://www.newspim.com/news/view/20261110000598 · 헤럴드경제 (2026-11-24) https://biz.heraldcorp.com/article/10947720</li>
+      <li>후판값 급등과 공사손실충당금: 비즈워치 (2021-08-12) https://news.bizwatch.co.kr/article/industry/2021/08/11/0027</li>
+      <li>대금 지급 구조와 계약부채: 비즈워치 (2023-05-29) https://news.bizwatch.co.kr/article/industry/2023/05/26/0032 · 헤비테일: 딜사이트 (2025-06-19) https://dealsite.co.kr/articles/143256</li>
+      <li>선수금환급보증(RG) 한도: 머니투데이 (2026-04-23) https://www.mt.co.kr/article/2026042208044175395</li>
+      <li>3분기 실적과 환헤지: 비즈워치 (2026-10-29) https://news.bizwatch.co.kr/article/industry/2026/10/29/0047 · 환율 10원당 영향 (한국투자증권 추정): 이코노미스트 (2026-08-26) https://economist.co.kr/article/view/ecn202608260045</li>
+      <li>LNG선 연간 건조 슬롯: 메리츠증권, 2027 Outlook 조선 (2026-11-06) https://home.imeritz.com/include/resource/research/WorkFlow/20261104152618505K_02.pdf · 한화오션 인도 예정: 폴리뉴스 (2026-12-15) https://www.polinews.co.kr/news/articleView.html?idxno=750758</li>
+      <li>IMO 넷제로 프레임워크 재연기: Eco-Business (2026-12-08) https://www.eco-business.com/news/shipping-carbon-rule-delay-leaves-asias-yards-and-owners-waiting-until-2027/ · WRI (2026-12-04) https://www.wri.org/news/statement-another-delay-imo-leaves-shipping-industry-without-certainty-it-needs</li>
+      <li>2027년 세계 발주량 42.9% 감소 전망: 한국신용신문 (2026-12-02) https://www.creditnews.kr/news/articleView.html?idxno=33202</li>
+      <li>3사 영업이익 2015~2026년: <a href="./#c2">산업 리포트 2장</a>의 자료와 출처</li>
+    </ol>
+  </footer>
+</div>
+
+<script src="../assets/charts.js?v=e172ee8a"></script>
+<script src="../assets/ship3-model.js?v=e172ee8a"></script>
+<script>
+/* 회사 숫자는 ship3-model.js(다른 세 탭과 공용)에서 계산한다. 산업 숫자는 아래 글에 직접 적었다. */
+const S=Ship3.fresh(),M=Ship3.model(()=>S),D=Ship3.D,[HD,HW,SH]=D;
+const $=id=>document.getElementById(id);
+const F=(v,d=1)=>(v<0?"−":"")+Math.abs(v).toLocaleString("ko-KR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const src=n=>` <span class="src">[${n}]</span>`;
+const td=(r,ls,plus)=>`<tr>${r.map((c,i)=>`<td${ls[i]?` data-l="${ls[i]}"`:""}${i===plus?' class="plus"':""}>${c}</td>`).join("")}</tr>`;
+
+/* 1. 한눈에 보기 */
+const A=n=>`<a href="#p${n}">+${n}</a>`;
+$("t-map").innerHTML=[
+ ["1. 무엇으로 버나","매출 = 가격 × 물량. 이익률을 움직이는 변수 두세 개를 찾습니다.",`가격은 배값과 선종(${A(2)}), 물량은 도크(${A(6)}), 비용은 후판과 환율(${A(5)})입니다.`],
+ ["2. 지금까지 잘 벌었나","ROE를 이익률, 회전율, 레버리지로 나누고 이익이 현금으로 들어왔는지 봅니다.",`이익은 추정으로 잡히고(${A(3)}), 현금은 인도할 때 몰려 들어옵니다(${A(4)}).`],
+ ["3. 앞으로 얼마나 벌까","2~3년 치 매출과 영업이익률을 추정해 증권사 평균과 비교합니다.",`이미 받아 둔 일감이 앞으로 2~3년 매출을 거의 정합니다(${A(1)}).`],
+ ["4. 얼마가 적정한가","자본비용보다 더 버는 이익을 현재가치로 바꿔 순자산에 더합니다.",`일감이 끝난 뒤인 2029년 이후에도 그 이익이 남는지가 핵심입니다(${A(1)}, ${A(7)}).`],
+ ["5. 경쟁사보다 싼가","PER, PBR, ROE를 나란히 놓고 싼 이유를 찾습니다.",`선종 구성, 환헤지 방식, 전환사채가 회사마다 달라 그대로 비교하면 틀립니다(${A(2)}, ${A(5)}).`],
+ ["6. 무엇이 잘못될 수 있나","금리, 경기, 환율이 나빠질 때 적정가가 얼마나 내려가는지 봅니다.",`수주가 끊기는 해, 중국의 저가 경쟁, 환경 규제와 미국 정책을 더 넣습니다(${A(7)}).`],
+ ["7. 지금 사도 되나","현재가에 깔린 기대를 거꾸로 계산하고 매수가와 철회 조건을 정합니다.",`철회 조건을 주가가 아니라 수주와 배값으로 적습니다(${A(1)}, ${A(2)}).`]
+].map(r=>td(r,["","공통 펀더멘털","조선업 +@"],2)).join("");
+
+const ocf=c=>c.ocf[24]+c.ocf[25],nis=c=>c.ni[24]+c.ni[25];
+
+/* 2. +@ */
+const y27=D.map(c=>M.run(c).a),pr=y27.map(a=>a.rev*.01/a.op*100),st=y27.map(a=>(a.rev-a.op)*.2*.1/a.op*100),fx=D.map((c,i)=>c.fx/y27[i].op*100);
+const rng=a=>`${F(Math.min(...a))}~${F(Math.max(...a))}%`;
+const ADD=[
+ {t:"일감이 먼저, 매출은 2~3년 뒤",
+  w:["보통 회사는 올해 판 것이 올해 매출입니다. 조선사는 주문을 받은 뒤 2~3년 동안 배를 지으면서 매출을 나눠 잡습니다"+src(1)+".","그래서 올해 매출은 몇 해 전 수주가 정했고, 올해 수주는 2028~29년 매출을 정합니다. 실적이 사상 최대인데 주가가 내리는 일이 여기서 생깁니다."],
+  n:`한화오션 ${F(HW.cover)}조 ÷ 2026년 매출 ${F(HW.rev26)}조 = <b>${F(HW.cover/HW.rev26)}년치</b><br>삼성중공업 ${F(SH.cover)}조 ÷ ${F(SH.rev26)}조 = <b>${F(SH.cover/SH.rev26)}년치</b><br><span class="src">9월 말, 아직 매출로 잡히지 않은 금액 기준 [2]</span>`,
+  h:"분기 수주 ÷ 분기 매출이 1보다 큰가. 두 분기 연속 1보다 작으면 일감이 줄고 있다는 뜻입니다.",
+  go:`<a href="./#c3">산업 리포트 3장</a>`},
+ {t:"배값과 선종이 이익률을 정한다",
+  w:["같은 한 척이라도 대형 LNG선은 2억4,500만 달러, 초대형 유조선은 1억3,150만 달러입니다"+src(4)+". 어떤 배를 얼마에 받았는지가 2~3년 뒤 이익률이 됩니다.","한국은 LNG선처럼 만들기 어려운 배에서 벌고, 컨테이너선은 중국이 빠르게 가져가고 있습니다. 전체 점유율보다 비싼 배의 점유율이 중요합니다."],
+  n:`신조선가지수 <b>187.20</b> (2008년 최고 191.51)${src(3)}<br>대형 LNG선 한국 점유율 <b>57.9%</b> (2026년 1~10월)${src(4)}<br>배값 1%가 오르면 2027년 영업이익이 <b>${rng(pr)}</b> 늘어남`,
+  h:"신조선가지수와 LNG선 배값이 오르는가, 새로 받은 배가 예전에 받은 배보다 비싼가.",
+  go:`<a href="./#c1">산업 리포트 1장</a>`},
+ {t:"이익이 추정으로 잡힌다",
+  w:["조선사는 '지금까지 쓴 원가 ÷ 예상 총원가'만큼 매출을 잡습니다"+src(1)+". 예상 총원가가 바뀌면 이미 잡은 이익까지 한 분기에 고칩니다.","손실이 예상되면 남은 공사의 손실 전부를 그 분기에 미리 반영합니다. 이것이 공사손실충당금이고, 나중에 덜 쓰면 이익으로 되돌아옵니다."],
+  n:`2021년 2분기 후판값이 뛰자 한국조선해양은 충당금 <b>8,960억원</b>을 쌓고 영업손실 <b>8,973억원</b>을 냈습니다${src(5)}`,
+  h:"분기 이익이 갑자기 튀거나 꺼졌다면 충당금을 쌓았는지, 되돌렸는지부터 확인합니다.",
+  go:`<a href="./#p3">산업 리포트 1-3</a>`},
+ {t:"현금은 마지막에 몰려 들어온다",
+  w:["배값은 보통 다섯 번에 나눠 받고, 인도할 때 가장 크게 받습니다. 그래서 배를 짓는 동안에는 조선사가 돈을 먼저 씁니다"+src(6)+".","반대로 주문이 몰리면 선수금이 쌓여 현금이 많아 보입니다. 이 돈은 배로 갚아야 할 빚(계약부채)입니다. 선수금을 받으려면 은행의 환급보증(RG)도 있어야 하므로, RG 한도가 받을 수 있는 주문의 한계가 됩니다"+src(7)+"."],
+  n:`2024~25년 합계, 한화오션 순이익 ${F(nis(HW),2)}조원에 영업현금흐름 <b>${F(ocf(HW),2)}조원</b><br>삼성중공업 순이익 ${F(nis(SH),2)}조원에 영업현금흐름 <b>${F(ocf(SH),2)}조원</b>`,
+  h:"한 해가 아니라 2~3년을 합쳐서 이익과 현금을 비교합니다. 순현금에서 선수금이 얼마인지도 봅니다.",
+  go:`<a href="./#p2">산업 리포트 1-2</a>`,
+  fig:`<h4>배 한 척의 돈: 매출은 고르게, 현금은 끝에</h4><div class="chart" id="ch-pay"></div><p class="src">배값을 100으로 놓은 누적 %. 현금은 10·10·10·10·60으로 나눠 받는 계약 [6], 매출이 잡히는 속도는 이해를 돕기 위한 가정입니다.</p>`},
+ {t:"후판과 환율이 이익을 흔든다",
+  w:["배값은 계약할 때 달러로 정해지는데, 비용은 짓는 동안 상당 부분 원화로 나갑니다. 계약 뒤 철판값이 오르거나 원화가 강해지면 이미 받은 배의 이익이 줄어듭니다"+src(1)+".","그래서 달러를 미리 팔아 두는 환헤지를 합니다. 방식이 회사마다 달라 같은 환율에도 순이익이 반대로 움직입니다."],
+  n:`3분기 삼성중공업은 영업이익 3,384억원에 순이익 <b>4,708억원</b>, 한화오션은 영업이익 4,857억원에 순이익 <b>1,451억원</b>${src(8)}`,
+  h:"순이익만 보지 말고 영업이익과 나란히 봅니다. 후판 협상 결과와 원/달러 환율을 분기마다 확인합니다.",
+  go:`<a href="fundamentals.html#f1">7단계 계산 1층</a>`,
+  fig:`<h4>같은 변화에도 회사마다 다르게 흔들린다: 2027년 영업이익이 바뀌는 폭</h4><div class="chart" id="ch-sen"></div><p class="src">단위 %. 후판은 원가의 20%로 가정했습니다. 환율 영향은 증권사 추정이며 [8], 삼성중공업은 환헤지로 거의 0입니다.</p>`},
+ {t:"도크가 물량의 한계다",
+  w:["잘 팔린다고 다음 달부터 더 만들 수 없습니다. 도크(배를 짓는 자리)와 숙련 인력이 정해져 있어, 지을 수 있는 척수가 거의 고정돼 있습니다.","3사는 2028년 인도분까지 자리가 대부분 찼습니다"+src(2)+". 그래서 이익은 척수보다, 비싸게 받은 배가 매출로 잡히는 속도에 더 좌우됩니다."],
+  n:`LNG선을 한 해에 지을 수 있는 자리: 한국 <b>75척</b>, 중국 <b>25척</b>${src(9)}<br>한화오션 LNG선 인도 예정: 2027년 <b>25척</b>, 2028년 <b>11척</b>${src(9)}`,
+  h:"판매량 증가율 대신 연도별 인도 예정표를 봅니다. 2029년 이후 빈자리가 얼마나 채워지는지가 관건입니다.",
+  go:`<a href="fundamentals.html#f1">7단계 계산 1층</a>`},
+ {t:"사이클이 길고 정책이 수요를 만든다",
+  w:["조선업은 한 번의 호황과 불황이 10년을 넘기도 합니다. 좋은 해의 이익이 계속된다고 놓으면 적정가가 크게 부풀려집니다.","배를 바꾸는 이유도 경기만이 아닙니다. 환경 규제, 미국의 LNG 수출 허가, 미 해군 함정 사업(MASGA)이 주문을 만들거나 미룹니다."],
+  n:`3사 영업이익 합계 2015년 <b>−8.55조원</b>, 2026년 추정 <b>9.8조원</b>${src(12)}<br>국제해사기구의 온실가스 규제는 12월 4일 회의에서 또 미뤄져 2027년 10월 채택이 목표${src(10)}<br>2027년 세계 발주량 <b>42.9% 감소</b> 전망${src(11)}`,
+  h:"2029년 이후 이익이 얼마나 남을지(ω)를 따로 정합니다. 이 사이트의 기본값은 해마다 절반씩 줄어드는 0.5입니다.",
+  go:`<a href="fundamentals.html#f4">7단계 계산 4층</a>, <a href="./#c2">산업 리포트 2장</a>`}
+];
+$("adds").innerHTML=ADD.map((a,i)=>`<article class="add" id="p${i+1}"><div class="no">+${i+1}</div><div class="why"><h3>${a.t}</h3>${a.w.map(p=>`<p>${p}</p>`).join("")}</div><dl><div><dt>지금 숫자</dt><dd>${a.n}</dd></div><div><dt>이렇게 확인합니다</dt><dd>${a.h}</dd></div><div><dt>자세히</dt><dd>${a.go}</dd></div></dl>${a.fig?`<div class="fig">${a.fig}</div>`:""}</article>`).join("");
+Charts.mount($("ch-pay"),Charts.gbars({height:230,dec:0,unit:"%",title:"배 한 척의 누적 매출과 누적 현금",groups:["계약","착공","탑재","진수","인도"],series:[{name:"누적 매출",color:"var(--r1)",values:[0,10,40,75,100]},{name:"누적 현금",color:"var(--r3)",values:[10,20,30,40,100]}]}));
+Charts.mount($("ch-sen"),Charts.gbars({height:230,dec:1,unit:"%",title:"변수별 2027년 영업이익 변화",groups:["배값 1% 상승","후판 10% 상승","환율 10원 하락"],series:D.map((c,i)=>({name:c.name,color:c.col,values:[pr[i],-st[i],-fx[i]],texts:[pr[i],-st[i],-fx[i]].map(v=>Math.abs(v)<.05?"0":F(v))}))}));
+
+/* 3. 다르게 읽는 지표 */
+$("t-mis").innerHTML=[
+ ["PER이 낮다","이익에 비해 싸다",`이익이 가장 좋은 해에 PER이 가장 낮게 나옵니다. 지금 HD현대중공업 ${F(M.mk(HD).per)}배, 삼성중공업 ${F(M.mk(SH).per)}배도 2029년 이후 일감과 함께 봐야 합니다.`],
+ ["매출이 늘었다","지금 장사가 잘된다","2~3년 전에 받은 주문의 결과입니다. 지금 장사는 신규 수주로 봅니다."],
+ ["영업현금흐름이 크다","이익의 질이 좋다","새 주문의 선수금이 들어온 것일 수 있습니다. 수주가 줄면 반대로 빠져나갑니다."],
+ ["부채비율이 높다","빚이 많아 위험하다",`선수금도 부채로 잡힙니다. 2023년 1분기 HD한국조선해양은 부채의 47.5%가 계약부채였습니다${src(6)}. 이자를 내는 차입금만 따로 봅니다.`],
+ ["순이익이 급변했다","사업이 좋아지거나 나빠졌다","환헤지 평가손익일 수 있습니다. 영업이익이 같은 방향인지 먼저 봅니다."],
+ ["영업이익이 깜짝 늘었다","경쟁력이 좋아졌다","쌓아 둔 충당금이 되돌아온 일회성일 수 있습니다. 이익률이 다음 분기에도 이어지는지 봅니다."]
+].map(r=>td(r,["","보통은","조선업에서는"],2)).join("");
+</script>
+
+<script>(function(){var r=document.documentElement;
+function sync(){var d=r.getAttribute("data-theme")==="dark";document.querySelectorAll(".theme-tg").forEach(function(b){b.setAttribute("aria-pressed",d?"true":"false");var t=b.querySelector(".tg-txt");if(t)t.textContent=d?"라이트 모드":"다크 모드"})}
+document.querySelectorAll(".theme-tg").forEach(function(b){b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("ia-theme",n)}catch(e){}sync()})});
+window.addEventListener("storage",function(e){if(e.key==="ia-theme"){r.setAttribute("data-theme",e.newValue==="dark"?"dark":"light");sync()}});sync()})()</script>
+</body>
+</html>
