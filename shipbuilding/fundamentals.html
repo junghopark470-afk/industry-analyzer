@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조선 3사 펀더멘털 7단계 계산 · 산업동향 분석기</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t="light";try{t=localStorage.getItem("ia-theme")==="dark"?"dark":"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>/* Layout: 3사 비교 페이지와 같은 토큰. 회사 선택 → 결론 한 줄 → 1~7층(질문·계산·표·통과 기준) 순서. */
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --ink:#13202B; --muted:#5A6874; --line:#D9DFE4;
+  --hull:#B23A2E; --sea:#1D6A74; --sea-soft:#E1EEF0; --hull-soft:#F6E5E2;
+  --good:#2F7D4A; --warn:#A86A12; --bad:#B23A2E;
+  --grid:#E6EAED; --axis:#B9C3CB; --track:#E3E8EC; --on-fill:#FFFFFF; --c-hd:#008F86; --c-hw:#C0661A; --c-sh:#4258B0;
+  --r1:#1D6A74; --r2:#7C8C99; --r3:#A86A12; --r4:#5B4B8A;
+  --f-display:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F171E; --surface:#16212A; --ink:#E4EAEE; --muted:#93A2AE; --line:#2A3843;
+  --hull:#E0675A; --sea:#5DB3BE; --sea-soft:#17323A; --hull-soft:#3A201D;
+  --good:#6CC48A; --warn:#E0A54A; --bad:#E0675A; --grid:#22303A; --axis:#3A4B57; --track:#22303A; --on-fill:#0F171E; --c-hd:#14A99D; --c-hw:#D07A2C; --c-sh:#6E7FD6;
+  --r1:#5DB3BE; --r2:#8D9DAA; --r3:#E0A54A; --r4:#A493D6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F171E; --surface:#16212A; --ink:#E4EAEE; --muted:#93A2AE; --line:#2A3843;
+  --hull:#E0675A; --sea:#5DB3BE; --sea-soft:#17323A; --hull-soft:#3A201D;
+  --good:#6CC48A; --warn:#E0A54A; --bad:#E0675A; --grid:#22303A; --axis:#3A4B57; --track:#22303A; --on-fill:#0F171E; --c-hd:#14A99D; --c-hw:#D07A2C; --c-sh:#6E7FD6;
+  --r1:#5DB3BE; --r2:#8D9DAA; --r3:#E0A54A; --r4:#A493D6; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.25;margin:0}
+h2{font-size:1.4rem} h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--sea)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:20px 12px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--f-display);font-weight:700}
+.brand small{display:block;font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.78rem}
+.hero{padding-block:32px 12px;display:grid;gap:14px}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hull);font-weight:600}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.6rem)}
+.lede{max-width:70ch;color:var(--muted);font-size:1rem}
+.asof{font-size:.8rem;color:var(--muted)}
+section{padding-block:26px;display:grid;gap:16px}
+.sec-sub{color:var(--muted);font-size:.9rem;max-width:72ch}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0;display:grid;gap:10px;align-content:start}
+.lbl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.src{font-size:.74rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.74rem;padding:2px 9px;border-radius:999px;font-weight:600;width:max-content}
+.p-good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.p-warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.p-bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.px{font-family:var(--f-display);font-size:1.9rem;font-weight:700;line-height:1}
+.px small{font-size:.85rem;font-weight:500}
+.up{color:var(--good)} .dn{color:var(--bad)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:.86rem}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.verdict{font-size:.9rem}
+.verdict ul{margin:0;padding-left:18px;display:grid;gap:3px}
+
+/* football field */
+.ff{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px}
+.ff-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.ff-body{overflow-x:auto}
+.ff-inner{min-width:560px;display:grid;gap:8px;position:relative}
+.ff-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font-size:.84rem}
+.ff-track{position:relative;height:26px}
+.ff-bar{position:absolute;top:5px;height:16px;border-radius:3px;opacity:.85}
+.ff-lab{position:absolute;top:24px;font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ff-row{padding-bottom:12px}
+.ff-now{position:absolute;top:-4px;bottom:0;width:2px;background:var(--hull);z-index:2}
+.ff-now span{position:absolute;top:-18px;left:4px;font-size:.72rem;color:var(--hull);font-weight:700;white-space:nowrap}
+.ff-axis{display:grid;grid-template-columns:150px 1fr;gap:12px}
+.ff-ticks{position:relative;height:18px;border-top:1px solid var(--line)}
+.ff-ticks span{position:absolute;top:2px;transform:translateX(-50%);font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ff-plot{position:relative}
+
+/* inputs */
+.assume{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.assume fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);display:grid;gap:8px;margin:0}
+.assume legend{font-family:var(--f-display);font-weight:600;padding:0 4px}
+.assume label{display:grid;grid-template-columns:1fr 80px;gap:8px;align-items:center;font-size:.86rem}
+.assume input{font:inherit;font-variant-numeric:tabular-nums;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+button.reset{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;width:max-content}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:760px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.76rem;background:color-mix(in srgb,var(--line) 35%,transparent)}
+tr:last-child td{border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+footer{padding-block:28px;border-top:1px solid var(--line);margin-top:20px;font-size:.8rem;color:var(--muted);display:grid;gap:10px}
+footer ol{margin:0;padding-left:20px;display:grid;gap:3px}
+footer li{word-break:break-all}
+.how{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.steps{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.steps b{font-weight:600}
+.gl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0;font-size:.86rem}
+.gl dt{font-weight:600} .gl dd{margin:0;color:var(--muted)}
+.qbar{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.qbar div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.qbar b{display:block;font-family:var(--f-display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.qbar span{font-size:.78rem;color:var(--muted)}
+@media (max-width:520px){.ff-row,.ff-axis{grid-template-columns:96px 1fr}.ff-inner{min-width:480px}}
+/* ---- charts (shared with charts.js) ---- */
+.c-svg{display:block;max-width:100%;overflow:visible}
+.c-ax{font:11px var(--f-body);fill:var(--muted)}
+.c-ax-b{font:600 11.5px var(--f-body);fill:var(--ink)}
+.c-val{font:600 12px var(--f-display);fill:var(--ink)}
+.c-ref{font:600 11px var(--f-body);fill:var(--hull)}
+.c-zone{font:600 11px var(--f-body);fill:var(--muted)}
+.c-num{font:700 11px var(--f-display);fill:var(--on-fill)}
+.c-tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:6px 10px;border-radius:6px;max-width:260px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.c-hb{display:grid;gap:10px}
+.c-hb-row{display:grid;grid-template-columns:minmax(78px,118px) 1fr 84px;gap:10px;align-items:center;font-size:.85rem}
+.c-hb-t{position:relative;height:14px;background:var(--track);border-radius:0 4px 4px 0}
+.c-hb-f{height:100%;border-radius:0 4px 4px 0}
+.c-hb-ref{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--hull);z-index:1}
+.c-hb-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.c-note{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:8px}
+.c-key-ref{display:inline-block;width:16px;border-top:2px dashed var(--hull)}
+.c-st{display:flex;gap:2px;height:34px;border-radius:6px;overflow:hidden}
+.c-st-s{display:flex;align-items:center;padding:0 8px;min-width:0}
+.c-st-s span{font-size:.78rem;font-weight:600;color:var(--on-fill);white-space:nowrap;overflow:hidden}
+.c-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--muted);margin-top:8px}
+.c-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.c-rg{display:grid;gap:8px}
+.c-rg-t{position:relative;height:14px;background:var(--track);border-radius:7px}
+.c-rg-band{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--sea) 38%,transparent);border-radius:7px}
+.c-rg-mid{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--sea);border-radius:2px}
+.c-rg-now{position:absolute;top:-1px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--hull);box-shadow:0 0 0 2px var(--surface)}
+.c-rg-k{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76rem;color:var(--muted)}
+.c-rg-k i{display:inline-block;margin-right:5px;vertical-align:0}
+.k-band{width:14px;height:8px;background:color-mix(in srgb,var(--sea) 38%,transparent);border-radius:4px}
+.k-mid{width:3px;height:10px;background:var(--sea)}
+.k-now{width:9px;height:9px;border-radius:50%;background:var(--hull)}
+.chart-card h3{font-size:.95rem}
+.chart-card .take{font-size:.86rem;color:var(--muted)}
+.chart{min-width:0}
+
+/* ---- 7층 계산 ---- */
+.pick{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{font:inherit;font-size:.88rem;padding:8px 14px;border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy,#0B2545);color:#fff;font-weight:600}
+.jump{display:flex;gap:4px;flex-wrap:wrap}
+.jump a{font-size:.82rem;text-decoration:none;color:var(--muted);padding:6px 7px}
+.jump a:hover{color:var(--ink);text-decoration:underline}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--rule,var(--ink));border-bottom:1px solid var(--line)}
+.chain div{padding:12px 14px;border-right:1px solid var(--line);min-width:0}
+.chain div:first-child{padding-left:2px}
+.chain div:last-child{border-right:0}
+.chain span{display:block;font-size:.78rem;color:var(--muted)}
+.chain b{display:block;font-size:1.3rem;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--head,var(--ink))}
+.floor{border-top:3px solid var(--rule,var(--ink));margin-top:26px;padding-top:24px;scroll-margin-top:64px}
+.floor h2 .fl{color:var(--sea);margin-right:10px}
+.floor h3{margin-top:6px}
+h2+.sec-sub{margin-top:8px}
+.ft th{word-break:keep-all}
+.calc{margin:0;padding:14px 18px 14px 38px;background:var(--sea-soft);display:grid;gap:7px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.calc b{font-weight:700}
+.gate{border:1px solid var(--line);border-left:4px solid var(--sea);padding:12px 16px;display:grid;gap:6px;font-size:.92rem;background:var(--surface)}
+.gate ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.ft table{min-width:0;font-size:.88rem}
+.ft th,.ft td{white-space:normal;padding:9px 10px;vertical-align:top}
+.ft td:not(:first-child),.ft th:not(:first-child){width:21%}
+.ft.w3 td:not(:first-child),.ft.w3 th:not(:first-child){width:auto}
+.ft .on{background:var(--sea-soft)}
+.ft small{display:block;color:var(--muted);font-size:.78rem;line-height:1.45}
+.ft tr.key td{font-weight:700;border-top:2px solid var(--rule,var(--ink))}
+.two{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.fig{min-width:0;display:grid;gap:8px;align-content:start}
+.inp{display:grid;gap:8px 22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-block:1px solid var(--line);padding-block:14px}
+.inp label{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;font-size:.88rem}
+.inp input{font:inherit;font-size:16px;font-variant-numeric:tabular-nums;padding:5px 8px;border:1px solid var(--axis);border-radius:2px;background:var(--surface);color:var(--ink);width:100%;text-align:right}
+.warn{color:var(--bad)} .ok{color:var(--good)}
+.c-sr{display:grid;gap:4px;margin-bottom:12px} .c-sr-l{font-size:.86rem;font-weight:600}
+#ch-comp .c-st{gap:1px}
+@media (max-width:640px){
+  .chain{grid-template-columns:1fr 1fr} .chain div{border-bottom:1px solid var(--line);padding-left:2px}
+  .chain div:last-child{grid-column:1/-1;border-bottom:0}
+  .seg{width:100%} .seg button{flex:1;padding:9px 4px;font-size:.84rem}
+  .jump{flex-wrap:nowrap;overflow-x:auto;width:100%} .jump a{white-space:nowrap}
+  .ft table{font-size:.8rem} .ft th,.ft td{padding:8px 5px}
+  .ft td:not(:first-child),.ft th:not(:first-child){width:23%}
+  .calc{padding-left:30px;padding-right:12px}
+}
+</style>
+<link rel="stylesheet" href="../assets/site.css?v=3673b32e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css?v=3673b32e">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top site-top">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="13" width="4.2" height="8" rx="1.2"/><rect x="9.9" y="8" width="4.2" height="13" rx="1.2"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.2"/></svg></span><span class="brand-txt"><b>산업동향 분석기</b><small>투자자를 위한 산업 체크 보드</small></span></a>
+    <nav class="tabs" aria-label="산업 선택"><a class="tab" aria-current="page" href="../shipbuilding/">조선</a><span class="tab is-soon" aria-disabled="true">자동차</span><span class="tab is-soon" aria-disabled="true">반도체</span></nav>
+    <button class="theme-tg" type="button" aria-pressed="false" title="다크 모드 켜기/끄기"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M11 1.5h2v3h-2zM11 19.5h2v3h-2zM1.5 11h3v2h-3zM19.5 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg><span class="tg-txt">다크 모드</span></button>
+  </header>
+  <nav class="subnav" aria-label="페이지"><a href="./">산업 리포트</a><a href="stocks.html">조선 3사 주가 비교</a><a href="fundamentals.html" aria-current="page">펀더멘털 7단계 계산</a></nav>
+
+  <div class="hero">
+    <h1 id="h1"></h1>
+    <p class="lede">사업의 변수에서 ROE를 만들고, ROE에서 적정가를 만들고, 적정가를 현재가와 비교합니다. 1층의 숫자가 7층까지 이어지므로 가정 하나를 바꾸면 아래층이 모두 다시 계산됩니다. 회사를 고르면 그 회사의 계산 과정이 한 줄씩 나옵니다.</p>
+    <p class="asof">주가는 2026-12-21 정규장 종가, 국고채 10년 3.671%와 원/달러 1,334.1원도 12/21 기준입니다. 실적은 2026년 3분기까지 실제 값이고 그 뒤는 추정입니다. 투자 권유가 아닙니다.</p>
+  </div>
+
+  <div class="pick"><div class="seg" id="seg" role="group" aria-label="계산 과정을 볼 회사"></div>
+    <nav class="jump" aria-label="층 이동"><a href="#f1">1 사업</a><a href="#f2">2 과거</a><a href="#f3">3 추정</a><a href="#f4">4 적정가</a><a href="#f5">5 비교</a><a href="#f6">6 충격</a><a href="#f7">7 판단</a></nav></div>
+
+  <section>
+    <div><h2 id="sum-h"></h2><p class="sec-sub" id="sum-p"></p></div>
+    <div class="chain" id="chain"></div>
+    <div class="tbl ft"><table id="t0"></table></div>
+  </section>
+
+  <section class="floor" id="f1">
+    <div><h2><span class="fl">1층</span>사업 구조: 무엇이 이익을 움직이나</h2><p class="sec-sub">조선사의 매출은 배값(가격)에 인도 척수(물량)를 곱한 것이고, 이익은 거기서 후판·인건비를 뺀 것입니다. 판가, 후판, 환율이 조금 움직일 때 2027년 영업이익이 얼마나 바뀌는지 계산했습니다.</p></div>
+    <ol class="calc" id="c1"></ol>
+    <div class="tbl ft"><table id="t1"></table></div>
+    <div class="two">
+      <div class="fig"><h3>3분기 이익은 어느 사업에서 났나</h3><div class="tbl ft w3"><table id="t1s"></table></div><p class="src">삼성중공업은 사업부별 이익이 공개 기사와 리포트에서 확인되지 않아 전사 숫자만 있습니다. 부문 합과 전사의 차이는 기타·연결조정입니다. [3][4][5]</p></div>
+      <div class="fig"><h3>가격 × 물량 예시: 한화오션의 인도 예정 배값</h3><div class="chart" id="ch-del"></div><p class="src">11월 말 수주잔고의 선종별 평균 배값에 iM증권의 인도 추정 척수를 곱했습니다. 12월에 새로 받은 LNG선 10척(2031년 인도)과 FSRU 1척(2029년 인도)은 빠져 있습니다. 매출은 건조 기간에 나눠 잡히므로 이 금액이 그해 매출은 아닙니다. [6]</p></div>
+    </div>
+    <div class="gate" id="g1"></div>
+  </section>
+
+  <section class="floor" id="f2">
+    <div><h2><span class="fl">2층</span>과거 재무: ROE가 왜 올랐고, 현금은 들어왔나</h2><p class="sec-sub">ROE = 순이익률 × 자산회전율 × 레버리지로 나눕니다. 이 페이지의 ROE는 모두 그해 순이익 ÷ 연초 자기자본입니다. 4층의 적정가 공식이 같은 정의를 쓰기 때문입니다.</p></div>
+    <ol class="calc" id="c2"></ol>
+    <div class="tbl ft"><table id="t2"></table></div>
+    <div class="two">
+      <div class="fig"><h3>영업이익률: 2022년 적자에서 두 자릿수로</h3><div class="chart" id="ch-opm"></div><p class="src">단위 %. 2022~2025년 실적, 2026년은 추정 [1][2][7]</p></div>
+      <div class="fig"><h3>3사 영업이익 합계, 한 사이클</h3><div class="chart" id="ch-cyc"></div><p class="src">단위 조원. 산업 리포트 2장과 같은 자료입니다. HD는 HD현대중공업 한 곳이 아니라 조선 계열사를 모은 HD한국조선해양 기준입니다.</p></div>
+    </div>
+    <div class="tbl ft"><table id="t2q"></table></div>
+    <div class="gate" id="g2"></div>
+  </section>
+
+  <section class="floor" id="f3">
+    <div><h2><span class="fl">3층</span>이익 추정: 2027~2028년</h2><p class="sec-sub">매출과 영업이익률이 순이익을 정합니다. 기본값은 11~12월에 확인한 증권사 추정의 평균입니다. 아래 칸을 바꾸면 고른 회사의 4~7층이 함께 바뀝니다.</p></div>
+    <div class="inp" id="i3"></div>
+    <ol class="calc" id="c3"></ol>
+    <div class="tbl ft"><table id="t3"></table></div>
+    <h3>증권사 추정과 나란히 보기 (2027년)</h3>
+    <div class="tbl ft w3"><table id="t3b"></table></div>
+    <div class="gate" id="g3"></div>
+  </section>
+
+  <section class="floor" id="f4">
+    <div><h2><span class="fl">4층</span>적정가: 잔여이익모델(RIM)</h2><p class="sec-sub">적정가 = 지금 순자산 + 자본비용(COE)보다 더 번 이익의 현재가치. 더 번 이익을 초과이익이라고 부르고, 2029년부터는 해마다 ω배로 줄어든다고 봅니다. COE = 국고채 10년 + 베타 × 시장위험프리미엄입니다.</p></div>
+    <div class="inp" id="i4"></div>
+    <ol class="calc" id="c4"></ol>
+    <div class="tbl ft"><table id="t4"></table></div>
+    <h3 id="grid-h"></h3>
+    <div class="tbl ft w3"><table id="t4g"></table></div>
+    <div class="gate" id="g4"></div>
+  </section>
+
+  <section class="floor" id="f5">
+    <div><h2><span class="fl">5층</span>경쟁사 비교: 싼 이유가 약점인가, 오해인가</h2><p class="sec-sub">같은 금리, 세율, 위험프리미엄을 넣은 뒤 비교합니다. 한화오션은 주가가 전환가액 40,350원보다 높으면 수출입은행 전환사채가 주식으로 바뀐다고 보고 주식 수를 늘려 계산했습니다.</p></div>
+    <div class="tbl ft"><table id="t5"></table></div>
+    <div class="fig"><h3>현재가를 뜯어보면: 장부, 이미 보이는 이익, 기대</h3><div id="ch-comp"></div><p class="src">현재가를 100%로 놓은 비중. 마지막 칸은 기본 가정으로 설명되지 않는 부분으로, 시장이 이 페이지보다 더 낙관하는 몫입니다.</p></div>
+    <div class="gate" id="g5"></div>
+  </section>
+
+  <section class="floor" id="f6">
+    <div><h2><span class="fl">6층</span>산업·거시 충격 시험</h2><p class="sec-sub">나쁜 일이 하나씩 생기면 기본 적정가가 얼마나 내려가는지 봅니다. 충격의 크기는 바꿀 수 있습니다. 선가 충격은 이미 계약한 2027~2028년 매출은 건드리지 않고 2029년 이후 이익에만 넣었습니다.</p></div>
+    <div class="inp" id="i6"></div>
+    <div class="tbl ft"><table id="t6"></table></div>
+    <div class="fig"><h3 id="tor-h"></h3><div class="chart" id="ch-tor"></div></div>
+    <div class="gate" id="g6"></div>
+  </section>
+
+  <section class="floor" id="f7">
+    <div><h2><span class="fl">7층</span>투자 판단: 현재가에 깔린 기대를 거꾸로 계산</h2><p class="sec-sub">지금 주가가 맞으려면 무엇이 사실이어야 하는지 풀어 봅니다. 그 조건을 믿을 수 있으면 사고, 믿을 수 없으면 기다리는 것이 이 방법의 결론입니다.</p></div>
+    <div class="inp" id="i7"></div>
+    <ol class="calc" id="c7"></ol>
+    <div class="tbl ft"><table id="t7"></table></div>
+    <h3>생각을 바꿀 조건</h3>
+    <div class="tbl ft w3"><table id="t7x"></table></div>
+    <div class="gate" id="g7"></div>
+    <button class="reset" id="reset" type="button">모든 가정을 기본값으로 되돌리기</button>
+  </section>
+
+  <section>
+    <div><h2>이 숫자를 읽을 때 주의할 점</h2></div>
+    <ul style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:.93rem">
+      <li><b>옆 탭(조선 3사 주가 비교)과 적정가가 다릅니다.</b> 옆 탭은 메리츠증권의 11/5 추정에서 순자산을 역산했고, 이 탭은 3분기까지의 실제 순이익으로 순자산을 쌓았습니다. 차이는 한화오션에서 가장 큽니다. 메리츠는 한화오션의 2026년 순이익을 5.50조원으로 추정했지만 3분기까지 실제 누적은 1.34조원입니다. 옆 탭에는 자본으로 잡힌 전환사채 2.33조원도 반영돼 있지 않습니다. [1][8][9]</li>
+      <li><b>한화오션의 9월 말 자기자본은 직접 확인하지 못했습니다.</b> 2025년 말 자기자본에 3분기 누적 순이익을 더해 추정했습니다. 삼성중공업도 같은 방법입니다. HD현대중공업에 같은 방법을 쓰면 10.23조원으로, 실제 9월 말 10.22조원과 0.2% 차이입니다.</li>
+      <li><b>2028년 숫자는 약합니다.</b> HD현대중공업의 2028년 추정은 메리츠 한 곳만 확인돼, 메리츠가 본 성장폭의 절반만 넣었습니다.</li>
+      <li><b>후판 비중 20%, 이자율 3.5%, 실효세율 25%, ω, 약세·강세 폭은 가정입니다.</b> 회사가 발표한 값이 아닙니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <strong>출처</strong>
+    <ol>
+      <li>메리츠증권, 2027 Outlook 조선 (2026-11-06) https://home.imeritz.com/include/resource/research/WorkFlow/20261104152618505K_02.pdf</li>
+      <li>알파스퀘어 연간·분기 실적: HD현대중공업 https://alphasquare.co.kr/home/stock-summary?code=329180 · 한화오션 https://alphasquare.co.kr/home/stock-summary?code=042660 · 삼성중공업 https://alphasquare.co.kr/home/stock-information?code=010140</li>
+      <li>HD현대중공업 3분기: 뉴데일리 (2026-10-28) https://biz.newdaily.co.kr/site/data/html/2026/10/28/2026102800302.html · 재무상태 https://proceanworld.com/hdhhi-ksoe-3q26-earnings-analysis/ · 11월 누계 매출 https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=723156</li>
+      <li>한화오션 3분기: ZDNet Korea (2026-10-27) https://zdnet.co.kr/view/?no=20261027141336</li>
+      <li>삼성중공업 3분기: 디지털투데이 https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=710974 · 빅데이터뉴스 (2026-10-29) https://www.thebigdata.co.kr/view.php?ud=202610291351472626570d99e4c8_23</li>
+      <li>한화오션 11월 말 수주잔고와 iM증권 인도 추정: 폴리뉴스 (2026-12-15) https://www.polinews.co.kr/news/articleView.html?idxno=750758</li>
+      <li>2023년 말 재무: 상상인증권 HD현대중공업 https://file.alphasquare.co.kr/media/pdfs/company-report/CM0079_4263_1.pdf · 한화오션 IR https://file.alphasquare.co.kr/media/pdfs/company-ir/20240221한화오션_2023년_4분기_경영실적_발표.pdf · SK증권 삼성중공업 https://file.alphasquare.co.kr/media/pdfs/company-report/20250114184727290_0_ko.pdf</li>
+      <li>한화오션 3분기 누적 순이익·현금흐름·순차입금·신종자본증권: IB토마토 https://www.ibtomato.com/ExternalView.aspx?type=1&no=20236</li>
+      <li>한화오션 전환사채 (전환가 40,350원, 5,781만 주): MTN (2025-05-08) https://news.mtn.co.kr/news-detail/2025050812395960970 · 아시아투데이 (2026-05-10) https://www.asiatoday.co.kr/kn/view.php?key=20260510010002165</li>
+      <li>삼성중공업 차입금·수주잔고·잉여현금흐름: IB토마토 https://www.ibtomato.com/ExternalView.aspx?type=1&no=20285 · 메가경제 (2026-11-27) https://megaeconomy.co.kr/news/newsview.php?ncode=1065588249715383</li>
+      <li>한화오션 9월 말 수주잔고 31.7조원: 데일리안 https://www.dailian.co.kr/news/view/1718953/%ED%95%9C%ED%99%94%EC%98%A4%EC%85%98-%EC%8B%A0%EC%9A%A9%EB%93%B1%EA%B8%89-A%EB%A1%9C-%EC%83%81%ED%96%A53%EB%B6%84%EA%B8%B0-%EB%A7%8C-2026</li>
+      <li>2027년 추정: 한화오션 에프앤가이드 평균·12/21 종가·3분기 현금흐름, 톱스타뉴스 (2026-12-22) https://www.topstarnews.net/news/articleView.html?idxno=16306531 · 현대차증권·상상인증권·목표주가 모음 https://moneyland.co.kr/stock/329180.html · https://moneyland.co.kr/stock/042660.html · https://moneyland.co.kr/stock/010140.html · KB증권 (2026-10-28) https://kbthink.com/securities-view.html?docId=20261028162458063K</li>
+      <li>DB증권 한화오션 (2026-10-16) https://www.openreport.kr/openReportDisk/research/2026/10/16/3093a740c52d1ce5654672c39329d5c08f48af1d.pdf · SK증권 삼성중공업 (2026-10-30) https://file.alphasquare.co.kr/media/pdfs/company-report/20261029183457210_0_ko.pdf</li>
+      <li>환율 10원당 분기 영업이익 영향 (한국투자증권 추정): 이코노미스트 (2026-08-26) https://economist.co.kr/article/view/ecn202608260045 · 파이낸셜뉴스 (2026-09-07) https://www.fnnews.com/news/202609071553024025</li>
+      <li>후판은 선박 제조원가의 20%: 뉴스토마토 https://newstomato.com/ReadNews.aspx?no=1254485</li>
+      <li>배당·자사주 소각: 서울파이낸스 (2026-12-01) https://www.seoulfn.com/news/articleView.html?idxno=644549 · 상반기 현금흐름: 시사저널e (2026-08-25) https://www.sisajournal-e.com/news/articleView.html?idxno=423285</li>
+      <li>12/21 종가: 이투데이 종목정보 https://www.etoday.co.kr/market/mkt_stkinfo?varIssCd=329180 · https://www.etoday.co.kr/market/mkt_stkinfo?varIssCd=042660 · https://www.etoday.co.kr/market/mkt_stkinfo?varIssCd=010140</li>
+      <li>국고채 10년 (12/21): https://supple.kr/news/cmxx0y6zq60kpztcet5uobjcx · 원/달러: 하나증권 (2026-12-22) https://file.hanaw.com/download/research/FileServer/WEB/info/daily/2026/12/21/Daily_261222_F_F.pdf</li>
+      <li>시장위험프리미엄 8.167% (한국공인회계사회): 택스타임즈 (2026-05-29) https://www.taxtimes.co.kr/news/article.html?no=275329 · 베타: 산업 리포트 출처 [21]과 같음</li>
+      <li>2027년 세계 발주량 42.9% 감소 전망: 한국신용신문 (2026-12-02) https://www.creditnews.kr/news/articleView.html?idxno=33202</li>
+      <li>삼성중공업 상선·해양 수주 목표와 달성액: 이지경제 https://www.ezyeconomy.com/news/articleView.html?idxno=242397</li>
+    </ol>
+  </footer>
+</div>
+
+<script src="../assets/charts.js?v=3673b32e"></script>
+<script>
+/* 단위: 금액은 조원, 주식 수는 백만 주, 주가는 원, 비율은 %. 괄호 숫자는 하단 출처 번호 */
+const D=[
+ {id:"hd",name:"HD현대중공업",px:276000,tp:534800,tpn:10,sh:104.96,beta:1.06,pay:30,col:"var(--c-hd)",
+  rev:{22:9.0455,23:11.9639,24:14.4865,25:17.5806},op:{22:-.2892,23:.1786,24:.7052,25:2.0375},ni:{23:.0247,24:.6215,25:1.4155},
+  as:{23:17.1336,24:19.3910,25:26.1630},eq:{23:5.2074,24:5.7045,25:9.3416},ocf:{24:2.8839,25:3.5104},
+  rev26:24.41,op26:3.819,op9:2.8445,ni9:1.9502,eqQ3:10.2186,q3opm:15.6,cash:5.072,
+  rev27:27.03,rev28:30.24,opm27:16.9,opm28:18.2,fx:.0564,cb:0,cbSh:0,cbPx:0,
+  adj:.3826,adjNote:"외환 손실 4,006억원을 더하고 해양 변경계약 이익 180억원을 뺌 [3]",
+  cashTxt:"상반기 영업현금흐름 2.73조원, 같은 기간 순이익 1.60조원의 1.7배 [2][16]",
+  back:"371척",backS:"11월 말. 금액은 확인하지 못함",cover:null,
+  seg:[["조선(상선·함정)","43,988","6,463","14.7%"],["엔진기계","9,511","2,299","24.2%"],["해양플랜트","3,799","1,265","33.3%"],["전사","57,536","8,992","15.6%"]],
+  br:[["메리츠 11/6",27.50,4.689],["현대차 11/18",25.97,4.35],["상상인 11/18",27.62,4.679]],br28:"메리츠 34.0조원 · 6.65조원의 성장폭 절반만 반영",
+  why:"PBR은 3사 중 가장 높지만 이익의 질이 다릅니다. 엔진(영업이익률 24.2%)과 해양(33.3%)이 조선(14.7%)보다 많이 남기고 순현금이 5.1조원입니다. 비싼 이유가 실제 강점인 쪽입니다.",
+  exit:["분기 영업이익률이 두 분기 연속 14% 아래 (3분기 15.6%)","엔진기계 영업이익률이 20% 아래 (3분기 24.2%)","조선 신규 수주가 두 분기 연속 매출보다 적을 때"]},
+ {id:"hw",name:"한화오션",px:52000,tp:85750,tpn:8,sh:306.41,beta:1.09,pay:0,col:"var(--c-hw)",
+  rev:{22:4.8602,23:7.4083,24:10.7760,25:12.7835},op:{22:-1.6136,23:-.1965,24:.2379,25:1.1676},ni:{23:.16,24:.5282,25:1.2459},
+  as:{23:13.9446,24:17.8438,25:20.1409},eq:{23:4.3120,24:4.8634,25:6.1750},ocf:{24:-2.9046,25:1.3147},
+  rev26:15.7054,op26:2.1061,op9:1.6629,ni9:1.3377,eqQ3:null,q3opm:14.2,cash:-5.2065,
+  rev27:14.67,rev28:17.35,opm27:14.9,opm28:17.4,fx:.0708,cb:2.3328,cbSh:57.81,cbPx:40350,
+  adj:0,adjNote:"기사에서 금액이 확인된 일회성 항목이 없어 조정하지 않음",
+  cashTxt:"9개월 영업현금흐름 1.55조원은 순이익의 1.2배지만, 3분기만 보면 −0.37조원 [8][12]",
+  back:"31.7조원",backS:"9월 말, 매출로 잡힐 남은 금액 [11]",cover:31.7,
+  seg:[["상선","27,150","4,718","17.4%"],["특수선","3,630","−706","−19.4%"],["에너지플랜트","미확인","914","미확인"],["전사","34,139","4,857","14.2%"]],
+  br:[["에프앤가이드 평균 12/22",14.67,2.1869],["현대차 11/18",14.02,2.096],["DB 10/16",15.05,2.387],["메리츠 11/6",13.44,1.445]],br28:"DB 15.7조원 · 2.72조원과 메리츠 19.0조원 · 3.32조원의 평균",
+  why:"순자산에 비해 싸 보이는 데에는 이유가 있습니다. 순차입금이 5.2조원이고, 특수선은 3분기에 706억원 적자였고, 2028년 LNG선 인도가 25척에서 11척으로 줄어듭니다. PER로 보면 3사 중 가장 비쌉니다.",
+  exit:["특수선 적자가 2027년 상반기까지 이어질 때 (3분기 −706억원)","순차입금이 5.2조원보다 더 늘어날 때","수출입은행이 전환사채 2.33조원을 주식으로 바꿀 때 (신주 5,781만 주, 약 19%)"]},
+ {id:"sh",name:"삼성중공업",px:16000,tp:28556,tpn:9,sh:854.04,beta:1.06,pay:0,col:"var(--c-sh)",
+  rev:{22:5.9447,23:8.0094,24:9.9031,25:10.6500},op:{22:-.8544,23:.2333,24:.5027,25:.8622},ni:{23:-.1556,24:.0539,25:.5358},
+  as:{23:15.593,24:17.1946,25:14.9489},eq:{23:3.409,24:3.7495,25:4.0950},ocf:{24:.6545,25:1.5629},
+  rev26:12.70,op26:1.4005,op9:.9365,ni9:.7937,eqQ3:null,q3opm:10.7,cash:-.2313,
+  rev27:15.03,rev28:15.89,opm27:15.7,opm28:16.6,fx:0,cb:0,cbSh:0,cbPx:0,
+  adj:-.2723,adjNote:"선물환 청산 이익 등 3분기 영업외수익 2,723억원을 뺌 [5]",
+  cashTxt:"9개월 잉여현금흐름 1.92조원, 순이익 0.79조원의 2.4배 [5][10]",
+  back:"35.1조원",backS:"9월 말, 매출로 잡힐 남은 금액 [10]",cover:35.0807,
+  seg:[["전사","31,504","3,384","10.7%"]],
+  br:[["메리츠 11/6",14.63,2.526],["SK 10/30",14.58,1.969],["현대차 11/18",15.88,2.570]],br28:"메리츠 15.9조원 · 2.83조원과 SK 15.9조원 · 2.45조원의 평균",
+  why:"PER이 가장 낮지만 이익이 아직 실현되지 않았습니다. 3분기 영업이익률은 10.7%인데 2027년 추정은 15.7%입니다. 5%p가 실제로 오르는지가 싼 이유와 비싼 이유를 가릅니다. 환율 영향이 거의 없다는 점은 강점입니다.",
+  exit:["2027년 1분기 영업이익률이 12%에 못 미칠 때 (3분기 10.7%)","올해 남은 해양 수주가 2027년 상반기에도 계약되지 않을 때 (목표 82억 달러 중 44억 달러 확보 [21])","대형 LNG선 배값이 2.4억 달러 아래로 내려갈 때 (10월 2.45억 달러, 산업 리포트 3장)"]}
+];
+const SC=[["bear","약세"],["base","기본"],["bull","강세"]];
+const COD=["rev27","opm27","rev28","opm28","beta","pay"];
+const fresh=()=>({rf:3.671,mrp:8.167,tax:25,intr:3.5,om:{bear:.3,base:.5,bull:.8},dm:{bear:-3,base:0,bull:2},dr:{bear:-5,base:0,bull:3},
+  sFx:100,sSt:10,sPx:10,sCoe:1,sOm:.2,mos:20,risk:1,cap:10,co:Object.fromEntries(D.map(c=>[c.id,Object.fromEntries(COD.map(k=>[k,c[k]]))]))});
+const KEY="ship3-fund7-v1";
+let S=load(),cur=D[0];
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.co&&s.om&&s.dm)return s}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const F=(v,d=2)=>(v<0?"−":"")+Math.abs(v).toLocaleString("ko-KR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const W=v=>F(v,0)+"원",J=(v,d=2)=>F(v,d)+"조원",P=(v,d=1)=>F(v,d)+"%",X=(v,d=2)=>F(v,d)+"배";
+const SG=(v,d=0)=>(v>=0?"+":"−")+Math.abs(v).toFixed(d)+"%";
+const eok=v=>F(v*1e4,0)+"억원";
+const last=w=>(w.charCodeAt(w.length-1)-0xAC00)%28>0;
+const eun=w=>w+(last(w)?"은":"는");
+
+/* ---------- 모델 ---------- */
+const coe=(c,x={})=>(x.coe!=null?x.coe:S.rf+S.co[c.id].beta*S.mrp)+(x.dCoe||0);
+const eqNow=c=>c.eqQ3!=null?c.eqQ3:c.eq[25]+c.ni9;               // 9월 말 자기자본
+const q4=c=>(c.op26-c.op9)*(1-S.tax/100);                        // 4분기 순이익 추정
+const eq26=c=>eqNow(c)+q4(c);
+const ni26=c=>c.ni9+q4(c);
+/* 한 회사의 전체 계산. sc=시나리오, x=충격 */
+function run(c,sc="base",x={}){
+  const q=S.co[c.id],t=1-S.tax/100,k=coe(c,x)/100,w=Math.max(0,(x.om!=null?x.om:S.om[sc])-(x.dOm||0));
+  const yr=y=>{const rev=q["rev"+y]*(1+S.dr[sc]/100),m=q["opm"+y]+S.dm[sc]+(x.dOpm||0);let op=rev*m/100;
+    op-=c.fx*(x.fx||0)/10; op-=(rev-op)*.2*(x.steel||0)/100;
+    const fin=c.cash*S.intr/100;return{rev,op,opm:op/rev*100,fin,ni:(op+fin)*t}};
+  const a=yr(27),b=yr(28),B0=eq26(c)-c.cb,B1=B0+a.ni*(1-q.pay/100);
+  const r1=a.ni-k*B0,r2=b.ni-k*B1,tb=r2-(x.px||0)/100*b.rev*t;
+  const p1=r1/(1+k),p2=r2/(1+k)**2,tail=w<1+k?tb*w/(1+k-w)/(1+k)**2:Infinity;
+  const V=B0+p1+p2+tail,ps=v=>v/c.sh*1e6;let fair=ps(V),conv=false,n=c.sh;
+  if(c.cb){const d=(V+c.cb)/(c.sh+c.cbSh)*1e6;if(d>c.cbPx){fair=d;conv=true;n=c.sh+c.cbSh}}
+  return{a,b,k,w,B0,B1,r1,r2,p1,p2,tail,V,fair,conv,n,roe27:a.ni/B0*100,roe28:b.ni/B1*100};
+}
+const fair=(c,sc,x)=>run(c,sc,x).fair;
+/* 시장가격 기준 주식 수와 자본: 주가가 전환가보다 높으면 전환 후로 */
+function mk(c){const conv=c.cb&&c.px>c.cbPx,n=c.sh+(conv?c.cbSh:0),eq=eq26(c)-(conv?0:c.cb),cap=c.px*n/1e6;
+  const ev=cap+(c.cb&&!conv?c.cb:0)-c.cash;const r=run(c);
+  return{conv,n,eq,cap,ev,bps:eq/n*1e6,pbr:cap/eq,per:cap/r.a.ni,evop:ev/r.a.op,roe:r.a.ni/eq*100,
+    book:eq/n*1e6,vis:(r.p1+r.p2)/n*1e6,tail:r.tail/n*1e6}}
+function solve(f,target,lo,hi){if(f(hi)<target)return null;if(f(lo)>target)return lo;for(let i=0;i<60;i++){const m=(lo+hi)/2;f(m)<target?lo=m:hi=m}return(lo+hi)/2}
+const impOm=c=>solve(o=>fair(c,"base",{om:o}),c.px,0,1+coe(c)/100-.002);
+const impOpm=c=>solve(d=>fair(c,"base",{dOpm:d}),c.px,-30,60);
+const SHK=()=>[["원화 "+S.sFx+"원 강세",{fx:S.sFx}],["후판 "+S.sSt+"% 상승",{steel:S.sSt}],["자본비용 +"+S.sCoe+"%p",{dCoe:S.sCoe}],["수주 절벽 (ω −"+S.sOm+")",{dOm:S.sOm}],["2029년 이후 배값 "+S.sPx+"% 하락",{px:S.sPx}]];
+const ALL=()=>({fx:S.sFx,steel:S.sSt,dCoe:S.sCoe,dOm:S.sOm,px:S.sPx});
+const worst=c=>Math.max(0,Math.min(fair(c,"bear"),fair(c,"base",ALL())));
+
+/* ---------- 그리기 ---------- */
+const head=(f="항목")=>`<thead><tr><th>${f}</th>${D.map(c=>`<th class="${c===cur?"on":""}">${c.name.replace("현대","현대<wbr>")}</th>`).join("")}</tr></thead>`;
+const rows=(rs,f)=>head(f)+`<tbody>${rs.map(([n,fn,key])=>`<tr class="${key?"key":""}"><td>${n}</td>${D.map(c=>`<td class="${c===cur?"on":""}">${fn(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+const gate=(q,items)=>`<b>통과 기준: ${q}</b><ul>${li(items)}</ul>`;
+
+function sumUp(){
+  const g=D.map(c=>(c.px/fair(c,"base")-1)*100),up=g.filter(v=>v>10).length;
+  $("h1").textContent=up===3?"세 회사 모두 기본 가정의 적정가보다 비쌉니다":up===0?"기본 가정에서는 세 회사 모두 적정가 근처이거나 그 아래입니다":`기본 가정에서 ${up}개 회사가 적정가보다 10% 넘게 비쌉니다`;
+  const c=cur,r=run(c),pr=(c.px/r.fair-1)*100;
+  $("sum-h").textContent=`${c.name}: 현재가는 기본 적정가의 ${(c.px/r.fair).toFixed(2)}배`;
+  $("chain").innerHTML=[["2027년 영업이익률",P(r.a.opm)],["2027년 순이익",J(r.a.ni)],["2027년 ROE",P(r.roe27)],["기본 적정가",W(r.fair)],["현재가 (12/21)",W(c.px)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+  const oms=D.map(impOm),ok=oms.every(v=>v!=null);
+  $("sum-p").textContent=(ok?`지금 주가가 맞으려면 2029년 이후의 초과이익이 해마다 ${F(Math.min(...oms),2)}~${F(Math.max(...oms),2)}배로 이어져야 합니다(1이면 줄지 않음, 이 페이지의 기본은 ${S.om.base}). `:"")+"증권사 목표가가 훨씬 높은 것은 더 낮은 자본비용(메리츠 7.8%)이나 더 높은 PER(현대차증권 11.2배, KB증권 16.1배)을 쓰기 때문입니다. 어느 쪽을 믿을지는 4층과 7층에서 직접 바꿔 볼 수 있습니다.";
+  $("t0").innerHTML=rows([["현재가",c=>W(c.px)],["적정가 약세 / 강세",c=>`${W(fair(c,"bear"))}<small>${W(fair(c,"bull"))}</small>`],["증권사 목표가 평균 [12]",c=>`${W(c.tp)}<small>${c.tpn}곳</small>`],["기본 적정가",c=>W(fair(c,"base")),1],["현재가 ÷ 기본 적정가 − 1",c=>`<b>${SG((c.px/fair(c,"base")-1)*100)}</b>`]]);
+}
+const S1=c=>{const r=run(c);return{px:r.a.rev*.01,st:(r.a.rev-r.a.op)*.2*.1,fx:c.fx}};
+function f1(){
+  const c=cur,r=run(c),s=S1(c),o=r.a.op;
+  $("c1").innerHTML=li([
+    `2027년 매출 ${J(r.a.rev)} × 영업이익률 ${P(r.a.opm)} = 영업이익 <b>${J(o)}</b>`,
+    `평균 판가가 1% 오르면 매출 1%가 그대로 이익이 됩니다: ${J(r.a.rev)} × 1% = <b>+${eok(s.px)}</b> (영업이익의 ${P(s.px/o*100)})`,
+    `후판이 10% 오르면: 원가 ${J(r.a.rev-o)} × 후판 비중 20% × 10% = <b>−${eok(s.st)}</b> (${P(s.st/o*100)}) [15]`,
+    c.fx?`원/달러가 10원 내리면: 분기 ${F(c.fx/4*1e4,0)}억원 × 4 = <b>−${eok(s.fx)}</b> (${P(s.fx/o*100)}) [14]`:`원/달러가 10원 내려도 영업이익은 거의 그대로입니다. 계약 때 환율을 대부분 고정하기 때문입니다 [14]`]);
+  $("t1").innerHTML=rows([
+    ["남은 일감 (수주잔고)",c=>`${c.back}<small>${c.backS}</small>`],
+    ["일감 ÷ 2026년 매출",c=>c.cover?`${F(c.cover/c.rev26,1)}년치`:`확인 못 함<small>연초 3년 5개월치로 보도</small>`],
+    ["판가 1% 상승 → 영업이익",c=>{const r=run(c);return`+${P(S1(c).px/r.a.op*100)}<small>+${eok(S1(c).px)}</small>`}],
+    ["후판 10% 상승 → 영업이익",c=>{const r=run(c);return`−${P(S1(c).st/r.a.op*100)}<small>−${eok(S1(c).st)}</small>`}],
+    ["환율 10원 하락 → 영업이익",c=>{const r=run(c);return c.fx?`−${P(c.fx/r.a.op*100)}<small>−${eok(c.fx)}</small>`:`거의 0<small>환헤지</small>`}]],"2027년 추정 기준");
+  $("t1s").innerHTML=`<thead><tr><th>${c.name}</th><th>매출(억원)</th><th>영업이익</th><th>이익률</th></tr></thead><tbody>${c.seg.map((s,i)=>`<tr class="${i===c.seg.length-1&&i?"key":""}">${s.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  const pr=[133.6/52,61.3/29,60.2/46,11.8/10],dl=[[25,4,14,3],[11,18,10,0],[11,7,13,2]],nm=["LNG선","컨테이너선","탱커","암모니아·LPG선"],cl=["var(--r1)","var(--r3)","var(--r2)","var(--r4)"];
+  Charts.stackrows($("ch-del"),{dec:1,unit:"",rows:dl.map((d,i)=>({label:`${2027+i}년: ${d.reduce((a,b)=>a+b)}척, ${F(d.reduce((a,n,j)=>a+n*pr[j],0),1)}억 달러`,parts:d.map((n,j)=>({label:nm[j],value:n*pr[j],color:cl[j]})).filter(p=>p.value)}))});
+  $("g1").innerHTML=gate("이익 대부분을 설명하는 변수 2~3개를 말할 수 있는가",[
+    "세 회사 모두 1순위는 <b>배값</b>입니다. 판가 1%가 후판 6% 안팎과 맞먹습니다.",
+    "HD현대중공업은 <b>엔진과 해양의 비중</b>, 한화오션은 <b>환율과 특수선 적자</b>, 삼성중공업은 <b>영업이익률 상승 속도</b>가 그다음 변수입니다.",
+    "못 넘은 부분: HD현대중공업의 수주잔고 금액과 삼성중공업의 사업부별 이익은 분기보고서에서 확인해야 합니다."]);
+}
+function f2(){
+  const c=cur,dp=(c,y)=>{const ni=y===26?ni26(c):c.ni[y],rev=y===26?c.rev26:c.rev[y],A=c.as[y-1],E=c.eq[y-1];return{ni,rev,m:ni/rev*100,t:rev/A,l:A/E,roe:ni/E*100}};
+  const a=dp(c,25),b=dp(c,26);
+  $("c2").innerHTML=li([
+    `2025년: 순이익률 ${P(a.m)} × 회전율 ${X(a.t)} × 레버리지 ${X(a.l)} = ROE <b>${P(a.roe)}</b>`,
+    `2026년(추정): ${P(b.m)} × ${X(b.t)} × ${X(b.l)} = ROE <b>${P(b.roe)}</b>`,
+    `2026년 순이익 = 3분기까지 실제 ${J(c.ni9)} + 4분기 추정 ${J(q4(c))} = ${J(ni26(c))}`,
+    `9월 말 자기자본 ${J(eqNow(c))}${c.eqQ3?" [3]":` (2025년 말 ${J(c.eq[25])} + 순이익 ${J(c.ni9)})`} + 4분기 순이익 = 2026년 말 자기자본 <b>${J(eq26(c))}</b>`]);
+  const cell=y=>c=>{const d=dp(c,y);return`${P(d.roe)}<small>${P(d.m)} × ${F(d.t,2)} × ${F(d.l,2)}</small>`};
+  $("t2").innerHTML=rows([["2024년 ROE",cell(24)],["2025년 ROE",cell(25)],["2026년 ROE (추정)",cell(26),1]],"순이익률 × 회전율 × 레버리지");
+  const ys=[22,23,24,25,26],mm=(c,y)=>y===26?c.op26/c.rev26*100:c.op[y]/c.rev[y]*100;
+  Charts.mount($("ch-opm"),Charts.gbars({height:240,dec:1,unit:"%",groups:ys.map(y=>"20"+y+(y===26?"E":"")),series:D.map(c=>({name:c.name,color:c.col,values:ys.map(y=>mm(c,y)),texts:ys.map(y=>F(mm(c,y),0))}))}));
+  Charts.mount($("ch-cyc"),Charts.pncols({height:240,dec:1,data:[[15,-8.55],[16,-.04],[17,.22],[18,.09],[19,-.03],[20,-.54],[21,-4.45],[22,-2.82],[23,.32],[24,2.17],[25,5.93],[26,9.8]].map(([y,v])=>({label:String(y)+(y===26?"E":""),value:v,text:F(v,Math.abs(v)<.05?2:1),tip:`20${y}년 ${F(v,2)}조원`}))}));
+  $("t2q").innerHTML=rows([
+    ["영업현금흐름 ÷ 순이익, 2024~25년 합계",c=>{const v=(c.ocf[24]+c.ocf[25])/(c.ni[24]+c.ni[25]);return`<span class="${v>=1?"ok":"warn"}">${X(v,1)}</span><small>${J(c.ocf[24]+c.ocf[25])} ÷ ${J(c.ni[24]+c.ni[25])}</small>`}],
+    ["2026년 현금 확인",c=>`<span style="font-size:.92em">${c.cashTxt}</span>`],
+    ["9개월 순이익, 일회성 조정 후",c=>`${J(c.ni9+c.adj*(1-S.tax/100))}<small>보고 ${J(c.ni9)}. ${c.adjNote}</small>`],
+    ["순현금 (−는 순차입)",c=>`<span class="${c.cash>=0?"ok":"warn"}">${J(c.cash)}</span><small>9월 말</small>`]],"이익의 질");
+  $("g2").innerHTML=gate("ROE가 왜 변했는지 알고, 이익이 현금으로 들어오는가",[
+    "2025~26년 ROE 상승은 주로 <b>순이익률</b>에서 나왔습니다. 빚을 늘려 만든 ROE가 아니며 레버리지는 2025년보다 낮아졌습니다.",
+    "HD현대중공업과 삼성중공업은 이익보다 현금이 더 많이 들어왔습니다. 다만 조선사의 현금에는 먼저 받은 선수금이 섞여 있습니다.",
+    `<span class="warn">한화오션은 아직 통과가 아닙니다.</span> 2024~25년 영업현금흐름 합계가 −1.59조원이었고 2026년 3분기에도 다시 마이너스였습니다.`,
+    "HD현대중공업의 2025년 말 자산과 자본에는 2025년 12월 합병한 HD현대미포가 들어 있어 2025년과 2026년의 회전율·레버리지를 그대로 비교하기 어렵습니다."]);
+}
+function f3(){
+  const c=cur,r=run(c),q=S.co[c.id];
+  $("c3").innerHTML=li([
+    `2027년 영업이익 = ${J(r.a.rev)} × ${P(r.a.opm)} = <b>${J(r.a.op)}</b>`,
+    `이자 = 순현금 ${J(c.cash)} × ${S.intr}% = ${J(r.a.fin)}`,
+    `순이익 = (${F(r.a.op,2)} ${r.a.fin<0?"−":"+"} ${F(Math.abs(r.a.fin),2)}) × (1 − 세율 ${S.tax}%) = <b>${J(r.a.ni)}</b>`,
+    `ROE = ${J(r.a.ni)} ÷ 2026년 말 보통주 자본 ${J(r.B0)} = <b>${P(r.roe27)}</b>${c.cb?` (자기자본 ${J(eq26(c))}에서 전환사채 ${J(c.cb)}을 뺌)`:""}`,
+    `2028년: 순이익 ${J(r.b.ni)} ÷ 2027년 말 자본 ${J(r.B1)} = ROE <b>${P(r.roe28)}</b>${q.pay?` (배당성향 ${q.pay}% 반영)`:""}`]);
+  const R=SC.map(([k])=>run(c,k));
+  $("t3").innerHTML=`<thead><tr><th>${c.name}</th>${SC.map(([k,n])=>`<th class="${k==="base"?"on":""}">${n}<small>${S.dr[k]||S.dm[k]?`매출 ${SG(S.dr[k])}, 이익률 ${S.dm[k]>=0?"+":"−"}${Math.abs(S.dm[k])}%p`:"위 칸 그대로"}</small></th>`).join("")}</tr></thead><tbody>`+
+    [["2027년 매출",r=>J(r.a.rev,1)],["2027년 영업이익",r=>`${J(r.a.op)}<small>${P(r.a.opm)}</small>`],["2028년 매출",r=>J(r.b.rev,1)],["2028년 영업이익",r=>`${J(r.b.op)}<small>${P(r.b.opm)}</small>`],["2027년 ROE",r=>P(r.roe27)],["2028년 ROE",r=>P(r.roe28)]].map(([n,f],i)=>`<tr class="${i===4?"key":""}"><td>${n}</td>${R.map((r,j)=>`<td class="${j===1?"on":""}">${f(r)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  const av=c.br.reduce((a,b)=>a+b[2],0)/c.br.length;
+  $("t3b").innerHTML=`<thead><tr><th>${c.name}</th><th>매출</th><th>영업이익</th><th>이익률</th></tr></thead><tbody>${c.br.map(b=>`<tr><td>${b[0]}</td><td>${J(b[1],1)}</td><td>${J(b[2])}</td><td>${P(b[2]/b[1]*100)}</td></tr>`).join("")}<tr class="key"><td>이 페이지 (기본)</td><td>${J(r.a.rev,1)}</td><td>${J(r.a.op)}</td><td>${P(r.a.opm)}</td></tr></tbody>`;
+  $("g3").innerHTML=gate("증권사 평균과 다른 부분과 그 이유를 말할 수 있는가",[
+    `${c.name} 2027년 영업이익: 이 페이지 ${J(r.a.op)}, 위 증권사 단순 평균 ${J(av)}으로 <b>${SG((r.a.op/av-1)*100,1)}</b> 차이입니다.${c.id==="hw"&&q.opm27===c.opm27?" 메리츠의 추정이 다른 곳보다 크게 낮아, 여러 증권사를 모은 에프앤가이드 평균을 기본값으로 썼습니다.":""}`,
+    `3분기 실제 영업이익률은 ${P(c.q3opm)}입니다. 기본 가정이 맞으려면 2027년에 <b>${S.co[c.id].opm27-c.q3opm>=0?"":"−"}${F(Math.abs(q.opm27-c.q3opm),1)}%p</b> ${q.opm27>=c.q3opm?"올라야":"내려가도"} 합니다.`,
+    `2028년 근거: ${c.br28}.`,
+    "기본값은 증권사 평균에서 출발했으므로 아직 나만의 견해가 아닙니다. 다르게 보는 근거가 생기면 위 칸을 바꾸세요."]);
+}
+function f4(){
+  const c=cur,r=run(c),q=S.co[c.id],k=r.k*100;
+  $("c4").innerHTML=li([
+    `자본비용 COE = ${S.rf}% + ${q.beta} × ${S.mrp}% = <b>${P(k,2)}</b>`,
+    `출발점: 2026년 말 보통주 자본 <b>${J(r.B0)}</b>`,
+    `2027년 초과이익 = 순이익 ${J(r.a.ni)} − 자본 ${J(r.B0)} × ${P(k,2)} = ${J(r.r1)} → 현재가치 <b>${J(r.p1)}</b>`,
+    `2028년 초과이익 = ${J(r.b.ni)} − ${J(r.B1)} × ${P(k,2)} = ${J(r.r2)} → 현재가치 <b>${J(r.p2)}</b>`,
+    `2029년 이후 = ${J(r.r2)} × ${r.w} ÷ (1 + ${(r.k).toFixed(4)} − ${r.w}) → 현재가치 <b>${J(r.tail)}</b>`,
+    `합계 ${J(r.V)}${r.conv?` + 전환사채 ${J(c.cb)}`:""} ÷ ${F(r.n,1)}백만 주 = 적정가 <b>${W(r.fair)}</b>`]);
+  $("t4").innerHTML=rows([
+    ["자본비용 COE",c=>P(coe(c),2)],
+    ["주당 순자산 (2026년 말)",c=>`${W(run(c).B0/c.sh*1e6)}${c.cb?"<small>전환사채를 뺀 보통주 몫</small>":c.id==="sh"?"<small>소각할 자사주 3% 제외</small>":""}`],
+    ["약세",c=>W(fair(c,"bear"))],["기본",c=>W(fair(c,"base")),1],["강세",c=>W(fair(c,"bull"))],
+    ["검산: 적정가의 PBR",c=>{const r=run(c);return X(r.fair/(r.B0/c.sh*1e6))}],
+    ["검산: 적정가의 2027년 PER",c=>{const r=run(c);return X(r.fair*r.n/1e6/r.a.ni,1)}]]);
+  const os=[.3,.5,.8,.9],ks=[["증권사(메리츠) 7.8%",7.8],["10%",10],[`이 페이지 ${P(coe(c),1)}`,null]];
+  $("grid-h").textContent=`${c.name} 적정가: 자본비용과 ω를 함께 바꾸면`;
+  $("t4g").innerHTML=`<thead><tr><th>자본비용</th>${os.map(o=>`<th>ω ${o}</th>`).join("")}</tr></thead><tbody>${ks.map(([n,v])=>`<tr><td>${n}</td>${os.map(o=>{const f=fair(c,"base",{om:o,coe:v});return`<td class="${f>=c.px?"on":""}">${F(f,0)}<small>${SG((f/c.px-1)*100)}</small></td>`}).join("")}</tr>`).join("")}</tbody>`;
+  const b=r.fair,dO=(fair(c,"base",{om:Math.min(.95,r.w+.1)})/b-1)*100,dK=(fair(c,"base",{dCoe:-1})/b-1)*100,dM=(fair(c,"base",{dOpm:1})/b-1)*100;
+  const top=[["ω",dO],["자본비용",dK],["영업이익률",dM]].sort((a,b)=>b[1]-a[1])[0][0];
+  $("g4").innerHTML=gate("적정가가 어떤 가정에 가장 민감한지 아는가",[
+    `${c.name}: ω를 0.1 올리면 ${SG(dO,1)}, 자본비용을 1%p 낮추면 ${SG(dK,1)}, 영업이익률을 1%p 올리면 ${SG(dM,1)}. 이 셋 중에서는 <b>${top}</b>에 가장 민감합니다.`,
+    "위 표의 비율은 현재가 대비이고, 색칠한 칸은 적정가가 현재가 이상인 조합입니다.",
+    `검산: 이 적정가는 2027년 이익의 ${F(r.fair*r.n/1e6/r.a.ni,1)}배로, 지금 시장이 주는 ${F(mk(c).per,1)}배보다 훨씬 보수적입니다. 2027~28년을 이익의 정점으로 보고 그 뒤 초과이익이 빠르게 사라진다고 놓았기 때문입니다.`,
+    "ω 0.5는 2029년부터 초과이익이 해마다 절반이 된다는 보수적인 가정입니다. 2029년 이후 수주를 어떻게 보느냐가 이 계산의 결론을 좌우합니다."]);
+}
+function f5(){
+  const M=D.map(mk),pick=(f,lo=true)=>D[M.map(f).reduce((b,v,i,a)=>(lo?v<a[b]:v>a[b])?i:b,0)].name;
+  const G=c=>mk(c),prem=c=>(c.px/fair(c,"base")-1)*100;
+  $("t5").innerHTML=rows([
+    ["시가총액",c=>`${J(G(c).cap,1)}${G(c).conv?"<small>전환사채 주식 전환 포함</small>":""}`],
+    ["PBR (2026년 말)",c=>X(G(c).pbr)],["PER (2027년)",c=>X(G(c).per,1)],
+    ["기업가치 ÷ 2027년 영업이익<small>기업가치 = 시가총액 + 순차입금</small>",c=>X(G(c).evop,1)],
+    ["ROE (2027년)",c=>P(G(c).roe)],
+    ["ROE 10%p당 PBR",c=>X(G(c).pbr/G(c).roe*10)],
+    ["현재가의 기본 적정가 대비",c=>SG(prem(c)),1]]);
+  Charts.stackrows($("ch-comp"),{dec:0,unit:"%",rows:D.map((c,i)=>{const m=M[i],p=v=>Math.max(0,v/c.px*100),gap=c.px-m.book-m.vis-m.tail;
+    return{label:`${c.name} ${W(c.px)}`,parts:[{label:"장부 순자산",value:p(m.book),color:"var(--r2)"},{label:"2027~28년",value:p(m.vis),color:"var(--r1)"},{label:"2029년 이후 (기본 가정)",value:p(m.tail),color:"var(--r4)"},{label:"설명 안 되는 기대",value:p(gap),color:"var(--hull)"}].filter(x=>x.value>0)}})});
+  const o=[...D].sort((a,b)=>prem(a)-prem(b));
+  $("g5").innerHTML=gate("싼 이유가 실제 약점인지 시장의 오해인지 구분했는가",[
+    `PBR이 가장 낮은 곳은 <b>${pick(m=>m.pbr)}</b>, 2027년 PER이 가장 낮은 곳은 <b>${pick(m=>m.per)}</b>, 가장 높은 곳은 <b>${pick(m=>m.per,false)}</b>입니다. 지표마다 순위가 달라 하나만 보면 틀립니다.`,
+    `적정가 대비 덜 비싼 순서: <b>${o.map(c=>`${c.name} ${SG(prem(c))}`).join(", ")}</b>`,
+    ...D.map(c=>`<b>${c.name}</b>: ${c.why}`)]);
+}
+function f6(){
+  const L=SHK(),d=(c,x)=>(fair(c,"base",x)/fair(c,"base")-1)*100;
+  $("t6").innerHTML=rows([...L.map(([n,x])=>[n,c=>`${Math.abs(d(c,x))<.05?"0%":SG(d(c,x),1)}<small>${W(fair(c,"base",x))}</small>`]),
+    ["다섯 가지가 한꺼번에",c=>{const f=Math.max(0,fair(c,"base",ALL()));return`${SG((f/fair(c,"base")-1)*100)}<small>${W(f)}</small>`},1],
+    ["나쁜 경우의 적정가<small>3층 약세와 동시 충격 중 낮은 값</small>",c=>W(worst(c))],
+    ["현재가에서 거기까지",c=>`<span class="warn">${SG((worst(c)/c.px-1)*100)}</span>`]],"기본 적정가의 변화");
+  $("tor-h").textContent=`${cur.name}: 충격별 적정가 하락률`;
+  Charts.hbars($("ch-tor"),{data:L.map(([n,x])=>({label:n,value:Math.min(0,d(cur,x)),text:Math.abs(d(cur,x))<.05?"0%":SG(d(cur,x),1),color:"var(--hull)"})).sort((a,b)=>a.value-b.value)});
+  const top=D.map(c=>{const t=L.map(([n,x])=>[n,d(c,x)]).sort((a,b)=>a[1]-b[1])[0];return`${eun(c.name)} ${t[0]} (${SG(t[1])})`});
+  $("g6").innerHTML=gate("나쁜 경우의 손실 폭을 아는가",[
+    `가장 아픈 충격: ${top.join(", ")}.`,
+    "한화오션의 환율 민감도는 8월 추정치입니다. 회사가 환헤지 비율을 1분기 약 9%에서 70% 이상으로 올렸다고 보도돼 실제 영향은 이 표보다 작을 수 있습니다 [14].",
+    "증권가는 2027년 세계 발주량이 42.9% 줄 것으로 봅니다 [20]. 수주 절벽 칸은 이 전망이 ω를 낮춘다고 가정한 것입니다."]);
+}
+function f7(){
+  const c=cur,r=run(c),o=impOm(c),m=impOpm(c),w=worst(c),loss=(1-w/c.px)*100,buy=r.fair*(1-S.mos/100),wt=loss>0?Math.min(S.cap,S.risk/loss*100):S.cap;
+  const omT=v=>v<.005?"0 (초과이익이 바로 사라져도 됨)":F(v,2);
+  $("c7").innerHTML=li([
+    o==null?`2027~28년 추정이 맞다면, 현재가 ${W(c.px)}은 ω를 얼마로 두어도 설명되지 않습니다.`:`2027~28년 추정이 맞다면, 현재가 ${W(c.px)}이 적정가가 되는 ω는 <b>${omT(o)}</b>입니다. 기본 가정은 ${S.om.base}입니다.${o!=null&&o>1?" 1보다 크면 초과이익이 2029년 이후에도 해마다 늘어야 한다는 뜻입니다.":o!=null&&o>=.005?` 초과이익이 해마다 ${F((1-o)*100,0)}%씩만 줄어야 합니다.`:""}`,
+    `반대로 ω를 ${S.om.base}로 두면, 2027~28년 영업이익률이 두 해 모두 기본보다 <b>${m==null?"60%p 넘게 높아야":F(Math.abs(m),1)+(m>=0?"%p 높아야":"%p 낮아도")}</b> ${m!=null&&m<0?"됩니다":"합니다"}${m==null?"":` (2027년 ${P(r.a.opm+m)})`}.`,
+    `매수가 = 기본 적정가 ${W(r.fair)} × (1 − 안전마진 ${S.mos}%) = <b>${W(buy)}</b>`,
+    loss>0?`비중 상한 = 감당할 손실 ${S.risk}% ÷ 나쁜 경우 손실 ${P(loss,0)} = <b>${P(wt)}</b>${S.risk/loss*100>S.cap?` (한 종목 상한 ${S.cap}% 적용)`:""}`:`나쁜 경우의 적정가가 현재가보다 높아 한 종목 상한 ${S.cap}%를 적용합니다.`]);
+  $("t7").innerHTML=rows([
+    ["현재가에 깔린 ω",c=>{const v=impOm(c);return v==null?"설명 안 됨":F(v,2)}],
+    ["필요한 2027년 영업이익률 (ω 기본)",c=>{const v=impOpm(c);return v==null?"설명 안 됨":`${P(S.co[c.id].opm27+S.dm.base+v)}<small>기본 ${P(S.co[c.id].opm27+S.dm.base)}, 3분기 실제 ${P(c.q3opm)}</small>`}],
+    ["매수가",c=>W(fair(c,"base")*(1-S.mos/100)),1],
+    ["현재가에서 매수가까지",c=>SG((fair(c,"base")*(1-S.mos/100)/c.px-1)*100)],
+    ["비중 상한",c=>{const l=(1-worst(c)/c.px)*100;return P(l>0?Math.min(S.cap,S.risk/l*100):S.cap)}],
+    ["이 가정에서의 판단",c=>c.px<=fair(c,"base")*(1-S.mos/100)?`<b class="ok">매수가 이하</b>`:c.px<=fair(c,"base")*1.1?`<b>적정가 근처, 관찰</b>`:c.px<=fair(c,"bull")?`<b>기다림</b><small>강세 가정이면 적정</small>`:`<b class="warn">기다림</b><small>강세 가정보다도 비쌈</small>`]]);
+  $("t7x").innerHTML=`<thead><tr>${D.map(c=>`<th style="text-align:left">${c.name}</th>`).join("")}</tr></thead><tbody>${[0,1,2].map(i=>`<tr>${D.map(c=>`<td style="text-align:left;width:33%">${c.exit[i]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("g7").innerHTML=gate("현재가의 기대를 믿는지, 매수가·비중·철회 조건을 적었는가",[
+    "이 계산은 '비싸다'가 아니라 <b>'지금 가격에는 2029년 이후에도 초과이익이 오래 이어진다는 기대가 들어 있다'</b>로 읽는 것이 맞습니다.",
+    "감당할 손실과 안전마진은 예시 값입니다. 본인의 기준으로 바꿔 쓰세요.",
+    "4분기 실적이 나오면 3층의 매출과 영업이익률부터 다시 넣으세요."]);
+}
+function draw(){sumUp();f1();f2();f3();f4();f5();f6();f7()}
+
+/* ---------- 입력 ---------- */
+const inp=(id,l,v,st)=>`<label for="${id}">${l}<input id="${id}" type="number" inputmode="decimal" step="${st}" value="${v}" data-p="${id}"></label>`;
+function inputs(){
+  const q=S.co[cur.id],n=cur.name;
+  $("i3").innerHTML=inp("co.rev27",`${n} 2027년 매출 (조원)`,q.rev27,.1)+inp("co.opm27","2027년 영업이익률 (%)",q.opm27,.1)+inp("co.rev28","2028년 매출 (조원)",q.rev28,.1)+inp("co.opm28","2028년 영업이익률 (%)",q.opm28,.1)+inp("dm.bear","약세: 이익률 변화 (%p)",S.dm.bear,.5)+inp("dm.bull","강세: 이익률 변화 (%p)",S.dm.bull,.5)+inp("tax","세율 (%)",S.tax,1)+inp("intr","이자율 (%)",S.intr,.1);
+  $("i4").innerHTML=inp("rf","국고채 10년 (%)",S.rf,.01)+inp("mrp","시장위험프리미엄 (%)",S.mrp,.1)+inp("co.beta",`${n} 베타`,q.beta,.01)+inp("co.pay",`${n} 배당성향 (%)`,q.pay,5)+inp("om.bear","ω 약세",S.om.bear,.05)+inp("om.base","ω 기본",S.om.base,.05)+inp("om.bull","ω 강세",S.om.bull,.05);
+  $("i6").innerHTML=inp("sFx","원화 강세 (원)",S.sFx,10)+inp("sSt","후판 상승 (%)",S.sSt,1)+inp("sCoe","자본비용 상승 (%p)",S.sCoe,.1)+inp("sOm","ω 하락",S.sOm,.05)+inp("sPx","2029년 이후 배값 하락 (%)",S.sPx,1);
+  $("i7").innerHTML=inp("mos","안전마진 (%)",S.mos,5)+inp("risk","감당할 손실 (투자금의 %)",S.risk,.5)+inp("cap","한 종목 상한 (%)",S.cap,1);
+}
+const LIM={rf:[0,20],mrp:[0,20],tax:[0,60],intr:[0,20],mos:[0,90],risk:[0,100],cap:[0,100],"om.bear":[0,1],"om.base":[0,1],"om.bull":[0,1],"co.pay":[0,100],"co.rev27":[.1,500],"co.rev28":[.1,500],"co.beta":[.1,5],sOm:[0,1]};
+document.addEventListener("input",e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p)return;let v=parseFloat(e.target.value);if(!isFinite(v))return;
+  const l=LIM[p];if(l)v=Math.min(l[1],Math.max(l[0],v));
+  const [a,b]=p.split(".");if(b)(a==="co"?S.co[cur.id]:S[a])[b]=v;else S[a]=v;save();draw()});
+/* 칸을 떠날 때 실제로 쓰인 값(범위를 벗어났거나 비웠으면 고친 값)을 보여 준다. 칸을 다시 그리면 다음 칸의 입력이 사라지므로 값만 바꾼다 */
+document.addEventListener("change",e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p)return;const [a,b]=p.split(".");e.target.value=b?(a==="co"?S.co[cur.id]:S[a])[b]:S[a]});
+function seg(){$("seg").innerHTML=D.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c===cur}">${c.name}</button>`).join("")}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=D.find(c=>c.id===b.dataset.c);seg();inputs();draw()});
+$("reset").addEventListener("click",()=>{S=fresh();save();inputs();draw()});
+seg();inputs();draw();
+</script>
+
+<script>(function(){var r=document.documentElement;
+function sync(){var d=r.getAttribute("data-theme")==="dark";document.querySelectorAll(".theme-tg").forEach(function(b){b.setAttribute("aria-pressed",d?"true":"false");var t=b.querySelector(".tg-txt");if(t)t.textContent=d?"라이트 모드":"다크 모드"})}
+document.querySelectorAll(".theme-tg").forEach(function(b){b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("ia-theme",n)}catch(e){}sync()})});
+window.addEventListener("storage",function(e){if(e.key==="ia-theme"){r.setAttribute("data-theme",e.newValue==="dark"?"dark":"light");sync()}});sync()})()</script>
+</body>
+</html>
