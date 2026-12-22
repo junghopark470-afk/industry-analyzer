@@ -3,7 +3,8 @@
 주식 투자를 위한 산업별 체크 보드. GitHub Pages로 배포됩니다.
 
 - `index.html`: 홈 (산업 선택)
-- `shipbuilding/basics.html`: 먼저 읽기 (공통 펀더멘털과 조선업 +@)
+- `method/index.html`: 분석 방법 (모든 업종 공통, 주가를 평가하는 8단계. 예시는 가상 회사)
+- `shipbuilding/basics.html`: 먼저 읽기 (조선업 +@)
 - `shipbuilding/index.html`: 조선업 산업 리포트
 - `shipbuilding/stocks.html`: 조선 3사 주가 비교
 - `shipbuilding/fundamentals.html`: 펀더멘털 7단계 계산 (사업 구조 → ROE → 적정가 → 투자 판단)
