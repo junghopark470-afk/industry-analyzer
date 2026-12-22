@@ -198,9 +198,9 @@ h2+.sec-sub{margin-top:8px}
   .calc{padding-left:30px;padding-right:12px}
 }
 </style>
-<link rel="stylesheet" href="../assets/site.css?v=3673b32e">
+<link rel="stylesheet" href="../assets/site.css?v=e172ee8a">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/theme.css?v=3673b32e">
+<link rel="stylesheet" href="../assets/theme.css?v=e172ee8a">
 </head>
 <body>
 
@@ -334,51 +334,12 @@ h2+.sec-sub{margin-top:8px}
   </footer>
 </div>
 
-<script src="../assets/charts.js?v=3673b32e"></script>
+<script src="../assets/charts.js?v=e172ee8a"></script>
+<script src="../assets/ship3-model.js?v=e172ee8a"></script>
 <script>
-/* 단위: 금액은 조원, 주식 수는 백만 주, 주가는 원, 비율은 %. 괄호 숫자는 하단 출처 번호 */
-const D=[
- {id:"hd",name:"HD현대중공업",px:276000,tp:534800,tpn:10,sh:104.96,beta:1.06,pay:30,col:"var(--c-hd)",
-  rev:{22:9.0455,23:11.9639,24:14.4865,25:17.5806},op:{22:-.2892,23:.1786,24:.7052,25:2.0375},ni:{23:.0247,24:.6215,25:1.4155},
-  as:{23:17.1336,24:19.3910,25:26.1630},eq:{23:5.2074,24:5.7045,25:9.3416},ocf:{24:2.8839,25:3.5104},
-  rev26:24.41,op26:3.819,op9:2.8445,ni9:1.9502,eqQ3:10.2186,q3opm:15.6,cash:5.072,
-  rev27:27.03,rev28:30.24,opm27:16.9,opm28:18.2,fx:.0564,cb:0,cbSh:0,cbPx:0,
-  adj:.3826,adjNote:"외환 손실 4,006억원을 더하고 해양 변경계약 이익 180억원을 뺌 [3]",
-  cashTxt:"상반기 영업현금흐름 2.73조원, 같은 기간 순이익 1.60조원의 1.7배 [2][16]",
-  back:"371척",backS:"11월 말. 금액은 확인하지 못함",cover:null,
-  seg:[["조선(상선·함정)","43,988","6,463","14.7%"],["엔진기계","9,511","2,299","24.2%"],["해양플랜트","3,799","1,265","33.3%"],["전사","57,536","8,992","15.6%"]],
-  br:[["메리츠 11/6",27.50,4.689],["현대차 11/18",25.97,4.35],["상상인 11/18",27.62,4.679]],br28:"메리츠 34.0조원 · 6.65조원의 성장폭 절반만 반영",
-  why:"PBR은 3사 중 가장 높지만 이익의 질이 다릅니다. 엔진(영업이익률 24.2%)과 해양(33.3%)이 조선(14.7%)보다 많이 남기고 순현금이 5.1조원입니다. 비싼 이유가 실제 강점인 쪽입니다.",
-  exit:["분기 영업이익률이 두 분기 연속 14% 아래 (3분기 15.6%)","엔진기계 영업이익률이 20% 아래 (3분기 24.2%)","조선 신규 수주가 두 분기 연속 매출보다 적을 때"]},
- {id:"hw",name:"한화오션",px:52000,tp:85750,tpn:8,sh:306.41,beta:1.09,pay:0,col:"var(--c-hw)",
-  rev:{22:4.8602,23:7.4083,24:10.7760,25:12.7835},op:{22:-1.6136,23:-.1965,24:.2379,25:1.1676},ni:{23:.16,24:.5282,25:1.2459},
-  as:{23:13.9446,24:17.8438,25:20.1409},eq:{23:4.3120,24:4.8634,25:6.1750},ocf:{24:-2.9046,25:1.3147},
-  rev26:15.7054,op26:2.1061,op9:1.6629,ni9:1.3377,eqQ3:null,q3opm:14.2,cash:-5.2065,
-  rev27:14.67,rev28:17.35,opm27:14.9,opm28:17.4,fx:.0708,cb:2.3328,cbSh:57.81,cbPx:40350,
-  adj:0,adjNote:"기사에서 금액이 확인된 일회성 항목이 없어 조정하지 않음",
-  cashTxt:"9개월 영업현금흐름 1.55조원은 순이익의 1.2배지만, 3분기만 보면 −0.37조원 [8][12]",
-  back:"31.7조원",backS:"9월 말, 매출로 잡힐 남은 금액 [11]",cover:31.7,
-  seg:[["상선","27,150","4,718","17.4%"],["특수선","3,630","−706","−19.4%"],["에너지플랜트","미확인","914","미확인"],["전사","34,139","4,857","14.2%"]],
-  br:[["에프앤가이드 평균 12/22",14.67,2.1869],["현대차 11/18",14.02,2.096],["DB 10/16",15.05,2.387],["메리츠 11/6",13.44,1.445]],br28:"DB 15.7조원 · 2.72조원과 메리츠 19.0조원 · 3.32조원의 평균",
-  why:"순자산에 비해 싸 보이는 데에는 이유가 있습니다. 순차입금이 5.2조원이고, 특수선은 3분기에 706억원 적자였고, 2028년 LNG선 인도가 25척에서 11척으로 줄어듭니다. PER로 보면 3사 중 가장 비쌉니다.",
-  exit:["특수선 적자가 2027년 상반기까지 이어질 때 (3분기 −706억원)","순차입금이 5.2조원보다 더 늘어날 때","수출입은행이 전환사채 2.33조원을 주식으로 바꿀 때 (신주 5,781만 주, 약 19%)"]},
- {id:"sh",name:"삼성중공업",px:16000,tp:28556,tpn:9,sh:854.04,beta:1.06,pay:0,col:"var(--c-sh)",
-  rev:{22:5.9447,23:8.0094,24:9.9031,25:10.6500},op:{22:-.8544,23:.2333,24:.5027,25:.8622},ni:{23:-.1556,24:.0539,25:.5358},
-  as:{23:15.593,24:17.1946,25:14.9489},eq:{23:3.409,24:3.7495,25:4.0950},ocf:{24:.6545,25:1.5629},
-  rev26:12.70,op26:1.4005,op9:.9365,ni9:.7937,eqQ3:null,q3opm:10.7,cash:-.2313,
-  rev27:15.03,rev28:15.89,opm27:15.7,opm28:16.6,fx:0,cb:0,cbSh:0,cbPx:0,
-  adj:-.2723,adjNote:"선물환 청산 이익 등 3분기 영업외수익 2,723억원을 뺌 [5]",
-  cashTxt:"9개월 잉여현금흐름 1.92조원, 순이익 0.79조원의 2.4배 [5][10]",
-  back:"35.1조원",backS:"9월 말, 매출로 잡힐 남은 금액 [10]",cover:35.0807,
-  seg:[["전사","31,504","3,384","10.7%"]],
-  br:[["메리츠 11/6",14.63,2.526],["SK 10/30",14.58,1.969],["현대차 11/18",15.88,2.570]],br28:"메리츠 15.9조원 · 2.83조원과 SK 15.9조원 · 2.45조원의 평균",
-  why:"PER이 가장 낮지만 이익이 아직 실현되지 않았습니다. 3분기 영업이익률은 10.7%인데 2027년 추정은 15.7%입니다. 5%p가 실제로 오르는지가 싼 이유와 비싼 이유를 가릅니다. 환율 영향이 거의 없다는 점은 강점입니다.",
-  exit:["2027년 1분기 영업이익률이 12%에 못 미칠 때 (3분기 10.7%)","올해 남은 해양 수주가 2027년 상반기에도 계약되지 않을 때 (목표 82억 달러 중 44억 달러 확보 [21])","대형 LNG선 배값이 2.4억 달러 아래로 내려갈 때 (10월 2.45억 달러, 산업 리포트 3장)"]}
-];
+/* 회사 데이터 D, 기본 가정 fresh(), 계산식은 ship3-model.js에 있다 */
+const {D,fresh}=Ship3;
 const SC=[["bear","약세"],["base","기본"],["bull","강세"]];
-const COD=["rev27","opm27","rev28","opm28","beta","pay"];
-const fresh=()=>({rf:3.671,mrp:8.167,tax:25,intr:3.5,om:{bear:.3,base:.5,bull:.8},dm:{bear:-3,base:0,bull:2},dr:{bear:-5,base:0,bull:3},
-  sFx:100,sSt:10,sPx:10,sCoe:1,sOm:.2,mos:20,risk:1,cap:10,co:Object.fromEntries(D.map(c=>[c.id,Object.fromEntries(COD.map(k=>[k,c[k]]))]))});
 const KEY="ship3-fund7-v1";
 let S=load(),cur=D[0];
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.co&&s.om&&s.dm)return s}catch(e){}return fresh()}
@@ -392,30 +353,7 @@ const last=w=>(w.charCodeAt(w.length-1)-0xAC00)%28>0;
 const eun=w=>w+(last(w)?"은":"는");
 
 /* ---------- 모델 ---------- */
-const coe=(c,x={})=>(x.coe!=null?x.coe:S.rf+S.co[c.id].beta*S.mrp)+(x.dCoe||0);
-const eqNow=c=>c.eqQ3!=null?c.eqQ3:c.eq[25]+c.ni9;               // 9월 말 자기자본
-const q4=c=>(c.op26-c.op9)*(1-S.tax/100);                        // 4분기 순이익 추정
-const eq26=c=>eqNow(c)+q4(c);
-const ni26=c=>c.ni9+q4(c);
-/* 한 회사의 전체 계산. sc=시나리오, x=충격 */
-function run(c,sc="base",x={}){
-  const q=S.co[c.id],t=1-S.tax/100,k=coe(c,x)/100,w=Math.max(0,(x.om!=null?x.om:S.om[sc])-(x.dOm||0));
-  const yr=y=>{const rev=q["rev"+y]*(1+S.dr[sc]/100),m=q["opm"+y]+S.dm[sc]+(x.dOpm||0);let op=rev*m/100;
-    op-=c.fx*(x.fx||0)/10; op-=(rev-op)*.2*(x.steel||0)/100;
-    const fin=c.cash*S.intr/100;return{rev,op,opm:op/rev*100,fin,ni:(op+fin)*t}};
-  const a=yr(27),b=yr(28),B0=eq26(c)-c.cb,B1=B0+a.ni*(1-q.pay/100);
-  const r1=a.ni-k*B0,r2=b.ni-k*B1,tb=r2-(x.px||0)/100*b.rev*t;
-  const p1=r1/(1+k),p2=r2/(1+k)**2,tail=w<1+k?tb*w/(1+k-w)/(1+k)**2:Infinity;
-  const V=B0+p1+p2+tail,ps=v=>v/c.sh*1e6;let fair=ps(V),conv=false,n=c.sh;
-  if(c.cb){const d=(V+c.cb)/(c.sh+c.cbSh)*1e6;if(d>c.cbPx){fair=d;conv=true;n=c.sh+c.cbSh}}
-  return{a,b,k,w,B0,B1,r1,r2,p1,p2,tail,V,fair,conv,n,roe27:a.ni/B0*100,roe28:b.ni/B1*100};
-}
-const fair=(c,sc,x)=>run(c,sc,x).fair;
-/* 시장가격 기준 주식 수와 자본: 주가가 전환가보다 높으면 전환 후로 */
-function mk(c){const conv=c.cb&&c.px>c.cbPx,n=c.sh+(conv?c.cbSh:0),eq=eq26(c)-(conv?0:c.cb),cap=c.px*n/1e6;
-  const ev=cap+(c.cb&&!conv?c.cb:0)-c.cash;const r=run(c);
-  return{conv,n,eq,cap,ev,bps:eq/n*1e6,pbr:cap/eq,per:cap/r.a.ni,evop:ev/r.a.op,roe:r.a.ni/eq*100,
-    book:eq/n*1e6,vis:(r.p1+r.p2)/n*1e6,tail:r.tail/n*1e6}}
+const {coe,eqNow,q4,eq26,ni26,run,fair,mk}=Ship3.model(()=>S);
 function solve(f,target,lo,hi){if(f(hi)<target)return null;if(f(lo)>target)return lo;for(let i=0;i<60;i++){const m=(lo+hi)/2;f(m)<target?lo=m:hi=m}return(lo+hi)/2}
 const impOm=c=>solve(o=>fair(c,"base",{om:o}),c.px,0,1+coe(c)/100-.002);
 const impOpm=c=>solve(d=>fair(c,"base",{dOpm:d}),c.px,-30,60);
